@@ -31,7 +31,7 @@ export const SearchField = ({ value, onChangeText, placeholder }: Props) => {
         returnKeyType="search"
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        className="h-full flex-1 p-0 font-rh text-[16px] text-ink"
+        className="h-full flex-1 p-0 font-app text-[16px] text-ink"
       />
       {value.length > 0 && (
         <Pressable

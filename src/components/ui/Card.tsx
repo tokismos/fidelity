@@ -11,9 +11,11 @@ type Props = {
 
 const HAS_BACKGROUND = /(^|\s)bg-/
 
-// White surface with 18 corners and no shadow: the surface on the ground is enough contrast
+// Warm white surface with 24 corners, a thin line and no shadow. A `bg-` class makes it a pastel card with no line.
 export const Card = ({ children, onPress, accessibilityLabel, className = "" }: Props) => {
-  const classes = `overflow-hidden rounded-[18px] ${HAS_BACKGROUND.test(className) ? "" : "bg-surface"} ${className}`
+  const classes = `overflow-hidden rounded-[24px] ${
+    HAS_BACKGROUND.test(className) ? "" : "border-[1.5px] border-line bg-surface"
+  } ${className}`
 
   if (!onPress) return <View className={classes}>{children}</View>
 

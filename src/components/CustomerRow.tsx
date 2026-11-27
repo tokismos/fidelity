@@ -11,7 +11,7 @@ type Props = {
   userId: string
   points: number
   profile: CustomerProfile | null
-  // Shows a rose dot: the customer has enough points for a reward
+  // Shows a green dot: the customer has enough points for a reward
   canAfford?: boolean
 }
 

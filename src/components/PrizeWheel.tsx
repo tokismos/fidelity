@@ -1,4 +1,5 @@
 import { colors } from "@/constants/colors"
+import { fonts } from "@/constants/fonts"
 import { WHEEL_SPIN_MS } from "@/constants/wheel"
 import { WheelSlice } from "@/types"
 import { landingRotation, sliceColor } from "@/utils/wheel"
@@ -29,20 +30,6 @@ const LABEL = 88
 const HUB = 24
 const HUB_DOT = 7
 const POINTER_TOP = 14
-
-// Label color that reads on each slice color of `wheelColors`, in the same order
-const LABEL_COLORS = [
-  colors.white,
-  colors.ink,
-  colors.white,
-  colors.ink,
-  colors.ink,
-  colors.roseInk,
-  colors.white,
-  colors.ink,
-]
-
-const labelColor = (index: number) => LABEL_COLORS[index % LABEL_COLORS.length]
 
 // A point on a circle around the center, angle in degrees clockwise from the top
 const point = (radius: number, angle: number) => {
@@ -98,7 +85,7 @@ export const PrizeWheel = ({ slices, size, landing, onLanded }: Props) => {
         style={[{ top: POINTER_TOP * scale, width: size, height: size }, animatedStyle]}
       >
         <Svg width={size} height={size} viewBox={`${-VIEW / 2} ${-VIEW / 2} ${VIEW} ${VIEW}`}>
-          <Circle r={RIM} fill={colors.white} stroke={colors.line} strokeWidth={1} />
+          <Circle r={RIM} fill={colors.surface} stroke={colors.ink} strokeWidth={3} />
           {slices.length === 1 && <Circle r={SLICE} fill={sliceColor(0)} />}
           {slices.map((slice, index) => {
             const middle = (index + 0.5) * angle
@@ -110,8 +97,8 @@ export const PrizeWheel = ({ slices, size, landing, onLanded }: Props) => {
                   <Path
                     d={slicePath(index * angle, (index + 1) * angle)}
                     fill={sliceColor(index)}
-                    stroke={colors.white}
-                    strokeWidth={2.5}
+                    stroke={colors.ink}
+                    strokeWidth={2}
                     strokeLinejoin="round"
                   />
                 )}
@@ -119,9 +106,9 @@ export const PrizeWheel = ({ slices, size, landing, onLanded }: Props) => {
                   <SvgText
                     x={0}
                     y={-LABEL + fontSize * 0.35}
-                    fill={labelColor(index)}
+                    fill={colors.ink}
                     fontSize={fontSize}
-                    fontFamily={isLarge ? "RedHatDisplay_900Black" : "RedHatDisplay_700Bold"}
+                    fontFamily={isLarge ? fonts.black : fonts.bold}
                     textAnchor="middle"
                     transform={flip ? `rotate(180 0 ${-LABEL})` : undefined}
                   >
@@ -131,7 +118,7 @@ export const PrizeWheel = ({ slices, size, landing, onLanded }: Props) => {
               </G>
             )
           })}
-          <Circle r={HUB} fill={colors.white} stroke={colors.line} strokeWidth={1.5} />
+          <Circle r={HUB} fill={colors.surface} stroke={colors.ink} strokeWidth={2.5} />
           <Circle r={HUB_DOT} fill={colors.ink} />
         </Svg>
       </Animated.View>
@@ -139,9 +126,9 @@ export const PrizeWheel = ({ slices, size, landing, onLanded }: Props) => {
         <Svg width={size} height={50 * scale} viewBox={`${-VIEW / 2} ${-VIEW / 2 - POINTER_TOP} ${VIEW} 50`}>
           <Path
             d="M -13 -160 h 26 l -13 30 z"
-            fill={colors.ink}
+            fill={colors.berry}
             stroke={colors.ink}
-            strokeWidth={5}
+            strokeWidth={3}
             strokeLinejoin="round"
           />
         </Svg>

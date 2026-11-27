@@ -8,6 +8,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 type Variables = {
   name: string
   imageUri: string
+  picture: string
 }
 
 export const useAddStore = () => {
@@ -15,9 +16,9 @@ export const useAddStore = () => {
   const queryClient = useQueryClient()
 
   const mutation = useMutation({
-    mutationFn: async ({ name, imageUri }: Variables) => {
+    mutationFn: async ({ name, imageUri, picture }: Variables) => {
       const imageUrl = await uploadImageToBucket({ uri: imageUri, folder: "stores" })
-      return addStore({ userId, name, imageUrl, timezone: deviceTimeZone() })
+      return addStore({ userId, name, imageUrl, timezone: deviceTimeZone(), picture })
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.store.all }),
   })

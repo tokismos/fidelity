@@ -15,7 +15,8 @@ type Props = {
 
 const PER_ROW = 5
 
-// One dot per purchase plus the free one at the end: dashed rose, solid rose once the card is full
+// One dot per purchase plus the free one at the end: pale green with a green ring (dashed with a gift at size l),
+// solid green once the card is full
 export const PurchaseDots = ({ total, filled, size = "s" }: Props) => {
   const count = Math.max(0, total)
   const done = Math.min(Math.max(0, filled), count)
@@ -41,11 +42,11 @@ export const PurchaseDots = ({ total, filled, size = "s" }: Props) => {
                 return (
                   <View
                     key={column}
-                    className={`h-[52px] w-[52px] items-center justify-center rounded-full border-[2.5px] border-rose ${
-                      on ? "bg-rose" : "border-dashed"
+                    className={`h-[52px] w-[52px] items-center justify-center rounded-full border-[2.5px] border-leaf ${
+                      on ? "bg-leaf" : "border-dashed"
                     }`}
                   >
-                    <Ionicons name="gift-outline" size={22} color={on ? colors.white : colors.rose} />
+                    <Ionicons name="gift-outline" size={22} color={on ? colors.white : colors.leaf} />
                   </View>
                 )
               return (
@@ -74,7 +75,7 @@ export const PurchaseDots = ({ total, filled, size = "s" }: Props) => {
       {Array.from({ length: count }, (_, index) => (
         <View key={index} className={`${dot} rounded-full ${index < done ? "bg-ink" : "bg-sunk"}`} />
       ))}
-      <View className={`${dot} rounded-full border-2 border-rose ${complete ? "bg-rose" : "border-dashed"}`} />
+      <View className={`${dot} rounded-full border-2 border-leaf ${complete ? "bg-leaf" : "bg-leaf-soft"}`} />
     </View>
   )
 }

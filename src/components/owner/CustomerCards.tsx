@@ -26,9 +26,9 @@ export const CustomerCards = ({ cards, offers, onOpenCard, onGive }: Props) => {
         <ListRow
           key={item.reward.id}
           title={item.reward.title}
-          leading={<Tile icon="cafe-outline" />}
+          leading={<Tile icon="ticket-outline" />}
           detail={<PurchaseDots total={item.progress.target} filled={item.progress.current} />}
-          trailing={item.progress.isReady ? <Chip label="Ready" tone="rose" /> : undefined}
+          trailing={item.progress.isReady ? <Chip label="Ready" tone="leaf" /> : undefined}
           showChevron
           onPress={() => onOpenCard(item)}
           accessibilityLabel={`${item.reward.title}, ${item.progress.current} of ${item.progress.target} purchases`}

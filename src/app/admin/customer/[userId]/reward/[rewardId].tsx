@@ -92,7 +92,7 @@ export default function AdminCustomerReward() {
   const footer = canGive ? (
     <Button
       title={isCard ? "Give the free one" : `Give ${title}`}
-      variant="rose"
+      variant="leaf"
       icon="gift-outline"
       onPress={openGive}
     />

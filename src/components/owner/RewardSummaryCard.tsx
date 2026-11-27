@@ -31,8 +31,8 @@ export const RewardSummaryCard = ({ reward, progress }: Props) => {
   return (
     <Card className="items-start px-[22px] pb-[26px] pt-6">
       <View className="w-full flex-row items-center justify-between">
-        <Tile icon="gift-outline" tone={ready ? "rose" : "neutral"} size="l" imageUri={reward.config.image_path} />
-        {ready && <Chip label="Ready" tone="rose" />}
+        <Tile icon="gift-outline" tone={ready ? "leaf" : "neutral"} size="l" imageUri={reward.config.image_path} />
+        {ready && <Chip label="Ready" tone="leaf" />}
       </View>
       <AppText weight="black" numberOfLines={3} className="mt-5 text-[30px] leading-[34px] tracking-[-0.6px]">
         {reward.title}

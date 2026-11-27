@@ -21,9 +21,6 @@ type Props = {
   storeId: string
 }
 
-// Light slice colors (sun soft, sunk, rose soft) get a thin ring so the dot stands out on white
-const LIGHT_COLOR_INDEXES = [1, 3, 5]
-
 // The prize wheel preview and its slices
 export const ProgramWheel = ({ storeId }: Props) => {
   const slices = useGetWheelSlices({ storeId })
@@ -77,9 +74,8 @@ export const ProgramWheel = ({ storeId }: Props) => {
                 title={sliceName(slice)}
                 leading={
                   <View
-                    className={`mx-[2px] h-[14px] w-[14px] rounded-full ${
-                      LIGHT_COLOR_INDEXES.includes(index) ? "border-[1.5px] border-line-2" : ""
-                    }`}
+                    // Every slice color is light, so a thin ring makes the dot stand out
+                    className="mx-[2px] h-[14px] w-[14px] rounded-full border-[1.5px] border-line-2"
                     style={{ backgroundColor: sliceColor(index) }}
                   />
                 }

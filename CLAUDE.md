@@ -46,9 +46,9 @@ This is a **React Native loyalty points application** built with Expo and Supaba
 
 ### Database Schema (Supabase)
 - **`profiles`**: role and email (auto-created via trigger)
-- **`stores`**: one per admin (`owner_id`), with `image_url` in the public `images` bucket
+- **`stores`**: one per admin (`owner_id`), with `image_url` in the public `images` bucket and `picture` (name of the shop's drawing)
 - **`user_stores`**: a customer's card in a store, with `points`
-- **`rewards`**: reward definitions, `config` checked by `validate_reward_config()`
+- **`rewards`**: reward definitions, `config` checked by `validate_reward_config()`, `picture` (name of the reward's drawing)
 - **`reward_progress`**: purchase count per customer for `BUY_N_GET_1` rewards
 - **`user_rewards`**: log of rewards given (a config snapshot)
 - **`history`**: log of every points change
@@ -63,7 +63,7 @@ This is a **React Native loyalty points application** built with Expo and Supaba
 
 ### Routing Structure
 - **Admin**: tabs `home` (dashboard, customers), `rewards`, `scan` (a raised center button that opens the scanner, see `ScanTabButton`), `promotions`, `settings`. Stack: `newReward` (pick a type), `upsert` (create/edit reward), `scanner` (full screen modal), `customer/[userId]`, `customer/[userId]/reward/[rewardId]`
-- **User**: tabs `home` (my stores, each card shows the closest reward through `useStoreOverviews`), `profile` (QR code). Stack: `store/[storeId]`, `reward/[rewardId]`
+- **User**: tabs `home` (My cards, each card shows the closest reward through `useStoreOverviews`), `code` (QR code, the round center button), `rewards` (ready and on the way, built by `rewardTickets`). Stack: `store/[storeId]`, `store/[storeId]/history`, `reward/[rewardId]`, `wheel/[storeId]`
 - The admin customer screen keeps the last change in a `LastAction` and offers to undo it (`UndoBanner`). Removed points are only put back when no promotion is running, because adding points during one multiplies them.
 - Each reward type has its own screen in `src/components/rewards/`, picked by `RewardDetail`. Admin screens pass `admin` actions, customer screens are read only.
 
@@ -143,8 +143,9 @@ export const getStore = async ({ userId }: Props) => {
 
 ### UI
 - Style with NativeWind `className` only. No `StyleSheet`. Inline `style` only for props that need it (`contentContainerStyle`).
-- Raw colors (icon `color`, `ActivityIndicator`) come from `colors` in `@/constants/colors`. No hex codes in screens or components. The brand color is the teal `primary` scale defined in `tailwind.config.js` (`bg-primary-600`, `text-primary-700`, `bg-primary-50`); never use `blue-*` classes.
-- Cards: `rounded-2xl border border-gray-200 bg-white`, no shadows. A ready reward gets `border-2 border-green-600`. Group titles use `SectionTitle`.
+- Raw colors (icon `color`, `ActivityIndicator`) come from `colors` in `@/constants/colors`. No hex codes in screens or components. The palette is in `tailwind.config.js`: cream `ground`, warm white `surface`, cocoa brown `ink` (text and main buttons), green `leaf` (ready, progress), yellow `sun` (promotions, wheel), pastel card fills `peach`, `butter`, `blush`, `mint`, pink `berry`. Never use Tailwind's own `gray-*`, `blue-*`, `green-*` classes. All text goes through `AppText` (Fredoka).
+- Cards: the `Card` component (24 corners, thin line, no shadow; a `bg-` class makes it a pastel card). Ticket shaped cards use `Ticket`. Ready is shown with a green `leaf` pill. Group titles use `SectionTitle`.
+- Drawings: a shop and a reward each show one of the built in drawings (`src/components/drawings/`, listed in `src/constants/drawings.ts`). The owner picks it with `PicturePicker`; it is saved in the `picture` column. Use `shopDrawing()` and `rewardDrawing()` from `@/utils/drawings` to get the one to show.
 - Icons from `@expo/vector-icons`, Ionicons first.
 - Lists: `FlashList` (v2, no `estimatedItemSize`) with `keyExtractor={(item) => item.id}`, `ListEmptyComponent`.
 - Forms: `useState` (one `formData` object for bigger forms). Confirm risky actions with `Alert.alert` (Cancel + action). Submit with `ButtonWithIndicator`.

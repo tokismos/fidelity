@@ -8,17 +8,8 @@ export const stackScreenOptions: NativeStackNavigationOptions = {
   contentStyle: { backgroundColor: colors.ground },
 }
 
-// Tab bar of both roles: white, a hairline on top, navy when active
-export const tabScreenOptions = {
-  headerShown: false,
-  tabBarActiveTintColor: colors.ink,
-  tabBarInactiveTintColor: colors.ink3,
-  tabBarLabelStyle: { fontFamily: "RedHatDisplay_700Bold", fontSize: 11 },
-  tabBarStyle: {
-    backgroundColor: colors.surface,
-    borderTopColor: colors.line,
-    borderTopWidth: 1,
-    elevation: 0,
-    shadowOpacity: 0,
-  },
-}
+// The floating tab bar: a white pill, 8 under the screen content
+export const TAB_BAR_PILL_HEIGHT = 64
+export const TAB_BAR_TOP_GAP = 8
+// Space under the pill on phones with no home indicator
+export const TAB_BAR_MIN_BOTTOM = 12

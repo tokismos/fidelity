@@ -12,7 +12,7 @@ export const getWheelSpins = async ({ userId, storeId }: Props) => {
 
   const { data, error } = await supabase
     .from("wheel_spins")
-    .select("id, created_at, points, reward_id, given_at, reward:rewards(title)")
+    .select("id, created_at, points, reward_id, given_at, reward:rewards(title, type, picture)")
     .eq("user_id", userId)
     .eq("store_id", storeId)
     .order("created_at", { ascending: false })

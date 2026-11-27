@@ -53,7 +53,7 @@ const describe = (entry: TimelineEntry, waitingIds: Set<string>): Line => {
     case "purchase": {
       const added = entry.change > 0
       return {
-        icon: "cafe-outline",
+        icon: "ticket-outline",
         waiting: false,
         title: `${added ? "Purchase added" : "Purchase removed"}, ${entry.title}`,
         amount: added ? "+1" : "-1",
@@ -87,10 +87,10 @@ const HistoryRow = ({ entry, waitingIds }: { entry: TimelineEntry; waitingIds: S
       title={line.title}
       titleLines={2}
       subtitle={timeLine(entry)}
-      leading={<Tile icon={line.icon} tone={line.waiting ? "rose" : "neutral"} />}
+      leading={<Tile icon={line.icon} tone={line.waiting ? "leaf" : "neutral"} />}
       trailing={
         line.waiting ? (
-          <Chip label="Waiting" tone="rose" />
+          <Chip label="Waiting" tone="leaf" />
         ) : line.amount ? (
           <AppText weight="bold" tabular className="text-[16px]">
             {line.amount}

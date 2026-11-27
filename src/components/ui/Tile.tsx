@@ -3,7 +3,7 @@ import { Ionicons } from "@expo/vector-icons"
 import { ComponentProps } from "react"
 import { Image, View } from "react-native"
 
-type Tone = "neutral" | "rose" | "sun" | "white"
+type Tone = "neutral" | "leaf" | "sun" | "white"
 
 type Props = {
   icon: ComponentProps<typeof Ionicons>["name"]
@@ -15,14 +15,14 @@ type Props = {
 
 const TONE_CLASS: Record<Tone, string> = {
   neutral: "bg-ground",
-  rose: "bg-rose-soft",
+  leaf: "bg-leaf-soft",
   sun: "bg-sun",
   white: "bg-surface",
 }
 
 const ICON_COLOR: Record<Tone, string> = {
   neutral: colors.ink,
-  rose: colors.roseInk,
+  leaf: colors.leafInk,
   sun: colors.ink,
   white: colors.ink,
 }
@@ -31,7 +31,7 @@ const ICON_COLOR: Record<Tone, string> = {
 export const Tile = ({ icon, tone = "neutral", size = "m", imageUri }: Props) => (
   <View
     className={`items-center justify-center overflow-hidden ${TONE_CLASS[tone]} ${
-      size === "l" ? "h-12 w-12 rounded-[15px]" : "h-[42px] w-[42px] rounded-[13px]"
+      size === "l" ? "h-12 w-12 rounded-[16px]" : "h-[42px] w-[42px] rounded-[14px]"
     }`}
   >
     {imageUri ? (

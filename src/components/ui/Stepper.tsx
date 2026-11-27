@@ -85,7 +85,7 @@ export const Stepper = ({
           returnKeyType="done"
           selectTextOnFocus
           accessibilityLabel={accessibilityLabel}
-          className={`p-0 text-center font-rh-bold text-ink ${box ? "min-w-[80px] text-[22px]" : "min-w-[44px] text-[20px]"}`}
+          className={`p-0 text-center font-app-bold text-ink ${box ? "min-w-[80px] text-[22px]" : "min-w-[44px] text-[20px]"}`}
           style={{ fontVariant: ["tabular-nums"] }}
         />
         {unit && <AppText className="text-[12px] leading-[14px] text-ink-2">{unit}</AppText>}

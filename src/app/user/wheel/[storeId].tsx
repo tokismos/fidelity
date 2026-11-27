@@ -128,7 +128,7 @@ export default function UserWheel() {
         <View className="mx-4 mt-5 items-center">
           <Button
             title={isSpinning ? "Good luck" : (waitLabel ?? "Spin the wheel")}
-            variant="rose"
+            variant="leaf"
             icon="disc-outline"
             isLoading={isPending}
             disabled={isSpinning || !!waitLabel}

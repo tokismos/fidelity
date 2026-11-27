@@ -96,7 +96,7 @@ export default function SignIn() {
             <AppText className="text-ink-2">No account yet? </AppText>
             <Link href="/sign-up" asChild>
               <Pressable accessibilityRole="link" hitSlop={12} className="active:opacity-60">
-                <AppText weight="bold" className="text-rose-ink">
+                <AppText weight="bold" className="text-leaf-ink">
                   Sign up
                 </AppText>
               </Pressable>

@@ -87,7 +87,7 @@ export const GiveRewardSheet = ({ target, onClose, points, isPending, onGive }: 
         )
       )}
       <View className="mt-4 gap-[10px]">
-        <Button title={`Give ${title}`} variant="rose" onPress={() => onGive(shown)} isLoading={isPending} />
+        <Button title={`Give ${title}`} variant="leaf" onPress={() => onGive(shown)} isLoading={isPending} />
         <Button title="Cancel" variant="line" onPress={onClose} />
       </View>
     </Sheet>

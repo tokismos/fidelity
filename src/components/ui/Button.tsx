@@ -4,12 +4,12 @@ import { Ionicons } from "@expo/vector-icons"
 import { ComponentProps } from "react"
 import { ActivityIndicator, Pressable, View } from "react-native"
 
-type Variant = "primary" | "rose" | "white" | "line" | "danger"
+type Variant = "primary" | "leaf" | "white" | "line" | "danger"
 
 type Props = {
   title: string
   onPress: () => void
-  // primary (navy): every normal action. rose: act on something ready. white: on a colored area.
+  // primary (brown): every normal action. leaf (green): act on something ready. white: on a colored area.
   // line: quiet second button. danger: delete, end, log out.
   variant?: Variant
   icon?: ComponentProps<typeof Ionicons>["name"]
@@ -24,7 +24,7 @@ type Props = {
 
 const VARIANT_CLASS: Record<Variant, string> = {
   primary: "bg-ink",
-  rose: "bg-rose",
+  leaf: "bg-leaf",
   white: "bg-surface",
   line: "border-[1.5px] border-line-2",
   danger: "border-[1.5px] border-danger-line",
@@ -32,7 +32,7 @@ const VARIANT_CLASS: Record<Variant, string> = {
 
 const TEXT_CLASS: Record<Variant, string> = {
   primary: "text-white",
-  rose: "text-white",
+  leaf: "text-white",
   white: "text-ink",
   line: "text-ink",
   danger: "text-danger",
@@ -40,13 +40,13 @@ const TEXT_CLASS: Record<Variant, string> = {
 
 const CONTENT_COLOR: Record<Variant, string> = {
   primary: colors.white,
-  rose: colors.white,
+  leaf: colors.white,
   white: colors.ink,
   line: colors.ink,
   danger: colors.danger,
 }
 
-// The main button: 58 high, 20 corners. Disabled uses the sunk color instead of fading.
+// The main button: a 58 high pill. Disabled uses the sunk color instead of fading.
 export const Button = ({
   title,
   onPress,
@@ -69,7 +69,7 @@ export const Button = ({
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? title}
       accessibilityState={{ disabled: disabled || isLoading, busy: isLoading }}
-      className={`h-[58px] flex-row items-center justify-center gap-2 rounded-[20px] px-5 active:opacity-80 ${
+      className={`h-[58px] flex-row items-center justify-center gap-2 rounded-full px-6 active:opacity-80 ${
         off ? "bg-sunk" : VARIANT_CLASS[variant]
       } ${className}`}
     >

@@ -4,7 +4,7 @@ import { RewardStateCard } from "@/components/customer/RewardStateCard"
 import { ErrorView } from "@/components/ErrorView"
 import { LoadingView } from "@/components/LoadingView"
 import { Button } from "@/components/ui/Button"
-import { NavBar } from "@/components/ui/NavBar"
+import { FloatingBackButton } from "@/components/ui/FloatingBackButton"
 import { Screen } from "@/components/ui/Screen"
 import { useAuth } from "@/hooks/useAuth"
 import { useCustomerRewards } from "@/hooks/useCustomerRewards"
@@ -38,8 +38,6 @@ export default function UserReward() {
 
   const progress = prize ? null : (item?.progress ?? null)
   const isFinished = !!progress?.isFinished
-  // Same rule as the state card: a wheel prize is always ready
-  const isReady = !progress || progress.isReady
   const readyMessage =
     reward.data.type === "FREE_ITEM_WITH_PURCHASE" && !prize
       ? `Buy a ${reward.data.config.item_name} and show your code at the counter.`
@@ -50,10 +48,9 @@ export default function UserReward() {
       edges={["bottom"]}
       footer={!isFinished && <Button title="Show my code" icon="qr-code-outline" onPress={() => setIsCodeOpen(true)} />}
     >
-      <NavBar title={reward.data.title} subtitle={storeName} />
       <ScrollView
         className="flex-1"
-        contentContainerClassName="flex-grow justify-center gap-[14px] px-4 pb-10 pt-4"
+        contentContainerClassName="gap-5 pb-8"
         showsVerticalScrollIndicator={false}
         refreshControl={
           <RefreshControl
@@ -64,9 +61,10 @@ export default function UserReward() {
           />
         }
       >
-        <RewardHero reward={reward.data} isReady={isReady} />
+        <RewardHero reward={reward.data} storeName={storeName} />
         <RewardStateCard progress={progress} readyMessage={readyMessage} />
       </ScrollView>
+      <FloatingBackButton />
       <CodeSheet visible={isCodeOpen} onClose={() => setIsCodeOpen(false)} storeName={storeName} />
     </Screen>
   )

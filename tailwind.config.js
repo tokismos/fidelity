@@ -5,37 +5,59 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Path design tokens. Keep in sync with src/constants/colors.ts
-        ground: "#EEF2F6",
-        surface: "#FFFFFF",
-        sunk: "#E3E9F0",
+        // Design tokens. Keep in sync with src/constants/colors.ts
+        ground: "#FFF5EA",
+        surface: "#FFFDF9",
+        sunk: "#F6E6D4",
         ink: {
-          DEFAULT: "#10243E",
-          2: "#56677E",
-          3: "#8A98AB",
+          DEFAULT: "#5A2F1B",
+          2: "#8A5F48",
+          3: "#AD8A76",
         },
         line: {
-          DEFAULT: "#D5DDE7",
-          2: "#B8C3D1",
+          DEFAULT: "#F0DDC8",
+          2: "#DFC2A7",
         },
-        rose: {
-          DEFAULT: "#D6336C",
-          soft: "#FBE4EC",
-          ink: "#A8204F",
+        // Green: ready, reached, progress
+        leaf: {
+          DEFAULT: "#3A8347",
+          mid: "#86C98A",
+          soft: "#CDEBC0",
+          ink: "#2C6A38",
         },
+        // Yellow: promotions and the prize wheel
         sun: {
-          DEFAULT: "#F5B93A",
-          soft: "#FDF0CF",
+          DEFAULT: "#F8CF5F",
+          soft: "#FDEDB6",
         },
+        // Pastel card fills. `deep` is the same color a step darker, for edges and small parts
+        peach: {
+          DEFAULT: "#FBD5C5",
+          deep: "#F4B49C",
+        },
+        butter: {
+          DEFAULT: "#FCEBB4",
+          deep: "#F3D27A",
+        },
+        blush: {
+          DEFAULT: "#FBD3DA",
+          deep: "#F0A3B4",
+        },
+        mint: {
+          DEFAULT: "#D5EFCB",
+          deep: "#A9D99A",
+        },
+        // Pink: the "you are here" pin and hearts
+        berry: "#E8648A",
         danger: {
           DEFAULT: "#B3261E",
-          line: "#E9C5C2",
+          line: "#EBC4BC",
         },
       },
       fontFamily: {
-        rh: ["RedHatDisplay_500Medium"],
-        "rh-bold": ["RedHatDisplay_700Bold"],
-        "rh-black": ["RedHatDisplay_900Black"],
+        app: ["Fredoka_500Medium"],
+        "app-bold": ["Fredoka_600SemiBold"],
+        "app-black": ["Fredoka_700Bold"],
       },
     },
   },

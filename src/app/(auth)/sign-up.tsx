@@ -94,7 +94,7 @@ export default function SignUp() {
           <View className="mt-[18px] flex-row items-center justify-center">
             <AppText className="text-ink-2">Already have an account? </AppText>
             <Pressable onPress={goToSignIn} accessibilityRole="link" hitSlop={12} className="active:opacity-60">
-              <AppText weight="bold" className="text-rose-ink">
+              <AppText weight="bold" className="text-leaf-ink">
                 Sign in
               </AppText>
             </Pressable>

@@ -50,7 +50,7 @@ export const Field = ({
             setFocused(false)
             onBlur?.(event)
           }}
-          className={`flex-1 p-0 font-rh text-[16px] text-ink ${multiline ? "min-h-[78px]" : "h-full"}`}
+          className={`flex-1 p-0 font-app text-[16px] text-ink ${multiline ? "min-h-[78px]" : "h-full"}`}
           textAlignVertical={multiline ? "top" : "center"}
         />
         {trailing}

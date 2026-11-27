@@ -1,12 +1,7 @@
 import "../../global.css"
 import { AuthProvider } from "@/providers/AuthProvider"
 import QueryProvider from "@/providers/QueryProvider"
-import {
-  RedHatDisplay_500Medium,
-  RedHatDisplay_700Bold,
-  RedHatDisplay_900Black,
-  useFonts,
-} from "@expo-google-fonts/red-hat-display"
+import { Fredoka_500Medium, Fredoka_600SemiBold, Fredoka_700Bold, useFonts } from "@expo-google-fonts/fredoka"
 import { Stack } from "expo-router"
 import * as SplashScreen from "expo-splash-screen"
 import { StatusBar } from "expo-status-bar"
@@ -16,7 +11,7 @@ import { useEffect } from "react"
 SplashScreen.preventAutoHideAsync()
 
 export default function RootLayout() {
-  const [fontsLoaded, fontError] = useFonts({ RedHatDisplay_500Medium, RedHatDisplay_700Bold, RedHatDisplay_900Black })
+  const [fontsLoaded, fontError] = useFonts({ Fredoka_500Medium, Fredoka_600SemiBold, Fredoka_700Bold })
   const ready = fontsLoaded || !!fontError
 
   useEffect(() => {

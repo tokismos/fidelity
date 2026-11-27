@@ -1,46 +1,67 @@
-// Raw colors for props that need one (icons, indicators). Classes use the same palette from tailwind.config.js
+// Raw colors for props that need one (icons, indicators, drawings). Classes use the same palette from tailwind.config.js
 export const colors = {
-  ground: "#EEF2F6",
-  surface: "#FFFFFF",
-  sunk: "#E3E9F0",
-  ink: "#10243E",
-  ink2: "#56677E",
-  ink3: "#8A98AB",
-  line: "#D5DDE7",
-  line2: "#B8C3D1",
-  rose: "#D6336C",
-  roseSoft: "#FBE4EC",
-  roseInk: "#A8204F",
-  sun: "#F5B93A",
-  sunSoft: "#FDF0CF",
+  ground: "#FFF5EA",
+  surface: "#FFFDF9",
+  sunk: "#F6E6D4",
+  ink: "#5A2F1B",
+  ink2: "#8A5F48",
+  ink3: "#AD8A76",
+  line: "#F0DDC8",
+  line2: "#DFC2A7",
+  leaf: "#3A8347",
+  leafMid: "#86C98A",
+  leafSoft: "#CDEBC0",
+  leafInk: "#2C6A38",
+  sun: "#F8CF5F",
+  sunSoft: "#FDEDB6",
+  peach: "#FBD5C5",
+  peachDeep: "#F4B49C",
+  butter: "#FCEBB4",
+  butterDeep: "#F3D27A",
+  blush: "#FBD3DA",
+  blushDeep: "#F0A3B4",
+  mint: "#D5EFCB",
+  mintDeep: "#A9D99A",
+  berry: "#E8648A",
   danger: "#B3261E",
-  dangerLine: "#E9C5C2",
+  dangerLine: "#EBC4BC",
   white: "#FFFFFF",
+}
+
+// Fills used only inside the drawings (src/components/drawings)
+export const drawingColors = {
+  cream: "#FFF3DC",
+  bread: "#EDB25E",
+  crust: "#D98E3F",
+  cocoa: "#A9683C",
+  red: "#EE6B5E",
+  sky: "#B4DAF0",
+  steel: "#E6EAEE",
 }
 
 // Soft shadows (React Native boxShadow), only for the few raised things the design allows
 export const shadows = {
   // Raised Scan / My code tab button
-  roseButton: { boxShadow: "0 10px 18px -10px rgba(214,51,108,0.9)" },
+  raisedButton: { boxShadow: "0 8px 16px -8px rgba(90,47,27,0.7)" },
+  // The floating tab bar
+  tabBar: { boxShadow: "0 6px 18px -10px rgba(90,47,27,0.35)" },
   // "You are here" marker of the path
-  roseMarker: { boxShadow: "0 6px 14px -6px rgba(214,51,108,0.8)" },
-  // Small marker on the progress rail of a shop card
-  roseMarkerSmall: { boxShadow: "0 4px 10px -4px rgba(214,51,108,0.8)" },
+  leafMarker: { boxShadow: "0 6px 14px -6px rgba(58,131,71,0.7)" },
   // Undo toast
-  toast: { boxShadow: "0 14px 30px -18px rgba(16,36,62,0.45)" },
+  toast: { boxShadow: "0 14px 30px -18px rgba(90,47,27,0.45)" },
   // Thin inner ring so light color dots stand out on white
-  dotRing: { boxShadow: "inset 0 0 0 1px rgba(16,36,62,0.12)" },
+  dotRing: { boxShadow: "inset 0 0 0 1px rgba(90,47,27,0.14)" },
 }
 
-// Slice colors of the prize wheel, one per possible slice (8 max). Neighbors alternate dark and light,
-// and the last one is a mid tone so it also stands apart from the first.
+// Slice colors of the prize wheel, one per possible slice (8 max). Neighbors always differ,
+// and the last one also stands apart from the first.
 export const wheelColors = [
-  "#10243E", // ink
-  "#FDF0CF", // sun soft
-  "#D6336C", // rose
-  "#E3E9F0", // sunk
-  "#F5B93A", // sun
-  "#FBE4EC", // rose soft
-  "#5E7593", // slate, between ink and sunk
-  "#EE9BB8", // mid rose, between rose and rose soft
+  "#F0A3B4", // blush deep
+  "#FCEBB4", // butter
+  "#A9D99A", // mint deep
+  "#FBD5C5", // peach
+  "#F8CF5F", // sun
+  "#FBD3DA", // blush
+  "#D5EFCB", // mint
+  "#F4B49C", // peach deep
 ]

@@ -37,7 +37,7 @@ export const Sheet = ({ visible, onClose, title, subtitle, icon, children }: Pro
         />
         <Animated.View
           entering={SlideInDown.duration(260)}
-          className="max-h-[92%] rounded-t-[28px] bg-ground px-4 pt-[10px]"
+          className="max-h-[92%] rounded-t-[32px] bg-ground px-4 pt-[10px]"
           style={{ paddingBottom: Math.max(insets.bottom, 16) }}
         >
           <View className="mx-auto mb-[14px] h-[5px] w-10 rounded-[3px] bg-line-2" />

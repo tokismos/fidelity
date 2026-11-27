@@ -1,9 +1,11 @@
 import { ScanTabButton } from "@/components/ScanTabButton"
 import { TabBarIcon } from "@/components/TabBarIcon"
-import { tabScreenOptions } from "@/constants/navigation"
+import { useTabScreenOptions } from "@/hooks/useTabScreenOptions"
 import { Tabs } from "expo-router"
 
 export default function AdminTabsLayout() {
+  const tabScreenOptions = useTabScreenOptions()
+
   return (
     <Tabs screenOptions={tabScreenOptions}>
       <Tabs.Screen

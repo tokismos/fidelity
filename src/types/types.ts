@@ -35,7 +35,7 @@ export type TodayStats = {
 export type UserStoreWithStore = {
   id: string
   points: number
-  store: Pick<Store, "id" | "name" | "image_url" | "timezone">
+  store: Pick<Store, "id" | "name" | "image_url" | "timezone" | "picture">
 }
 
 export type GivenReward = {
@@ -116,7 +116,7 @@ export type WheelSlice = Pick<Tables<"wheel_slices">, "id" | "points" | "reward_
 
 // A spin of the wheel. A reward prize waits for the store owner until given_at is set.
 export type WheelSpin = Pick<Tables<"wheel_spins">, "id" | "created_at" | "points" | "reward_id" | "given_at"> & {
-  reward: { title: string } | null
+  reward: { title: string; type: RewardType; picture: string | null } | null
 }
 
 export type SpinResult = {

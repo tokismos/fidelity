@@ -33,8 +33,8 @@ export const WheelResultSheet = ({ visible, win, storeName, onClose, onShowCode 
       title={title}
       subtitle={subtitle}
       icon={
-        <View className="h-[88px] w-[88px] items-center justify-center rounded-full bg-rose-soft">
-          <Ionicons name="trophy-outline" size={42} color={colors.roseInk} />
+        <View className="h-[88px] w-[88px] items-center justify-center rounded-full bg-leaf-soft">
+          <Ionicons name="trophy-outline" size={42} color={colors.leafInk} />
         </View>
       }
     >

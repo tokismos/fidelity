@@ -53,7 +53,7 @@ export const REWARD_TYPE_INFO: Record<RewardType, RewardTypeInfo> = {
   BUY_N_GET_1: {
     title: "Buy some, get 1 free",
     description: "A purchase card",
-    icon: "cafe-outline",
+    icon: "ticket-outline",
   },
   FREE_ITEM_WITH_PURCHASE: {
     title: "Free with a purchase",
@@ -95,9 +95,9 @@ export const REWARD_FORM_FIELDS: Record<RewardType, RewardFieldInfo[]> = {
     POINTS_FIELD,
   ],
   DISCOUNT_FIX: [{ key: "discount_amount", label: "Amount off ($)", placeholder: "5", numeric: true }, POINTS_FIELD],
-  FREE_ITEM: [{ key: "item_name", label: "Free item", placeholder: "Coffee", numeric: false }, POINTS_FIELD],
+  FREE_ITEM: [{ key: "item_name", label: "Free item", placeholder: "Item name", numeric: false }, POINTS_FIELD],
   FREE_ITEM_WITH_PURCHASE: [
-    { key: "item_name", label: "Item to buy", placeholder: "Burger", numeric: false },
-    { key: "free_item_name", label: "Free item", placeholder: "Fries", numeric: false },
+    { key: "item_name", label: "Item to buy", placeholder: "Item name", numeric: false },
+    { key: "free_item_name", label: "Free item", placeholder: "Item name", numeric: false },
   ],
 }

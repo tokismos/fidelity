@@ -75,9 +75,14 @@ export type RewardFormValues = {
   item_name: string
   free_item_name: string
   is_one_time: boolean
+  // The name of the drawing, null for the default one
+  picture: string | null
 }
 
-export type RewardFormField = Exclude<keyof RewardFormValues, "title" | "description" | "image" | "is_one_time">
+export type RewardFormField = Exclude<
+  keyof RewardFormValues,
+  "title" | "description" | "image" | "is_one_time" | "picture"
+>
 
 export type RewardWithProgress = {
   reward: Reward

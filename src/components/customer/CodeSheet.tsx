@@ -1,7 +1,8 @@
 import { QrCode } from "@/components/QrCode"
 import { Button } from "@/components/ui/Button"
-import { Card } from "@/components/ui/Card"
 import { Sheet } from "@/components/ui/Sheet"
+import { Ticket } from "@/components/ui/Ticket"
+import { colors } from "@/constants/colors"
 import { useAuth } from "@/hooks/useAuth"
 
 type Props = {
@@ -22,7 +23,9 @@ export const CodeSheet = ({ visible, onClose, storeName }: Props) => {
       title="Your code"
       subtitle={storeName ? `Show it to the cashier at ${storeName}.` : "Show it at the counter."}
     >
-      <Card className="mb-4 items-center p-[22px]">{userId && <QrCode value={userId} size={210} />}</Card>
+      <Ticket scallops="topBottom" fill={colors.surface} stroke={colors.line2} className="mb-4 items-center px-5 py-7">
+        {userId && <QrCode value={userId} size={210} />}
+      </Ticket>
       <Button title="Done" onPress={onClose} />
     </Sheet>
   )

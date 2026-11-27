@@ -1,32 +1,36 @@
+import { Drawing } from "@/components/drawings/Drawing"
+import { Chip } from "@/components/ui/Chip"
 import { ListCard } from "@/components/ui/ListCard"
 import { ListRow } from "@/components/ui/ListRow"
 import { PurchaseDots } from "@/components/ui/PurchaseDots"
-import { Tile } from "@/components/ui/Tile"
-import { RewardWithProgress } from "@/types"
-import { rewardIcon } from "@/utils/customerRewards"
+import { RewardWithProgress, WheelSpin } from "@/types"
+import { defaultRewardDrawing, rewardDrawing } from "@/utils/drawings"
 
 type Props = {
   cards: RewardWithProgress[]
   offers: RewardWithProgress[]
-  // Line of the prize wheel row, or null when the shop has no wheel
-  wheelLine: string | null
+  // Rewards won on the wheel and not given yet
+  prizes: WheelSpin[]
   onOpenReward: (rewardId: string) => void
-  onOpenWheel: () => void
 }
 
-// Under the path: the purchase cards, the free with a purchase offers and the prize wheel
-export const StoreExtras = ({ cards, offers, wheelLine, onOpenReward, onOpenWheel }: Props) => {
-  if (cards.length === 0 && offers.length === 0 && !wheelLine) return null
+const DRAWING_SIZE = 40
+
+// Under the path: the purchase cards, the free with a purchase offers and the prizes won on the wheel
+export const StoreExtras = ({ cards, offers, prizes, onOpenReward }: Props) => {
+  const openPrizes = prizes.filter((prize) => !!prize.reward_id)
+  if (cards.length === 0 && offers.length === 0 && openPrizes.length === 0) return null
 
   return (
-    <ListCard className="mx-4 mt-[18px]">
+    <ListCard className="mx-4">
       {cards.map(({ reward, progress }) => (
         <ListRow
           key={reward.id}
           title={reward.title}
           detail={<PurchaseDots total={progress.target} filled={progress.current} size="s" />}
           accessibilityLabel={`${reward.title}, ${progress.current} of ${progress.target} purchases`}
-          leading={<Tile icon={rewardIcon(reward)} tone={progress.isReady ? "rose" : "neutral"} />}
+          leading={<Drawing name={rewardDrawing(reward)} size={DRAWING_SIZE} />}
+          trailing={progress.isReady ? <Chip label="Ready" tone="leaf" /> : undefined}
           showChevron
           onPress={() => onOpenReward(reward.id)}
         />
@@ -40,20 +44,31 @@ export const StoreExtras = ({ cards, offers, wheelLine, onOpenReward, onOpenWhee
               ? `When you buy a ${reward.config.item_name}, no points`
               : undefined
           }
-          leading={<Tile icon={rewardIcon(reward)} />}
+          leading={<Drawing name={rewardDrawing(reward)} size={DRAWING_SIZE} />}
           showChevron
           onPress={() => onOpenReward(reward.id)}
         />
       ))}
-      {wheelLine && (
-        <ListRow
-          title="Prize wheel"
-          subtitle={wheelLine}
-          leading={<Tile icon="disc-outline" />}
-          showChevron
-          onPress={onOpenWheel}
-        />
-      )}
+      {openPrizes.map((prize) => {
+        const rewardId = prize.reward_id
+        if (!rewardId) return null
+        return (
+          <ListRow
+            key={prize.id}
+            title={prize.reward?.title ?? "Prize"}
+            subtitle="Won on the wheel"
+            leading={
+              <Drawing
+                name={prize.reward ? rewardDrawing(prize.reward) : defaultRewardDrawing("FREE_ITEM")}
+                size={DRAWING_SIZE}
+              />
+            }
+            trailing={<Chip label="Ready" tone="leaf" />}
+            showChevron
+            onPress={() => onOpenReward(rewardId)}
+          />
+        )
+      })}
     </ListCard>
   )
 }

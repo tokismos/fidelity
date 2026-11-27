@@ -4,7 +4,7 @@ import { ComponentProps, ReactNode } from "react"
 import { View } from "react-native"
 
 type Props = {
-  // upcoming: not reached yet (grey ring). done: reached, ready (rose node and rail)
+  // upcoming: not reached yet (pale ring). done: reached, ready (green node and rail)
   state: "upcoming" | "done"
   // Icon in the done node
   icon?: ComponentProps<typeof Ionicons>["name"]
@@ -23,13 +23,13 @@ export const PathStop = ({ state, icon = "checkmark", isFirst = false, isLast = 
   return (
     <View className="flex-row">
       <View
-        className={`absolute left-[38px] w-[10px] ${done ? "bg-rose" : "bg-line"} ${
+        className={`absolute left-[38px] w-[10px] ${done ? "bg-leaf" : "bg-line"} ${
           isFirst ? "top-1/2 -mt-[18px] rounded-t-[5px]" : "top-0"
         } ${isLast ? "bottom-1/2 rounded-b-[5px]" : "bottom-0"}`}
       />
       <View
         className={`absolute left-[29px] top-1/2 -mt-[14px] h-7 w-7 items-center justify-center rounded-full border-[3px] ${
-          done ? "border-rose bg-rose" : "border-line-2 bg-ground"
+          done ? "border-leaf bg-leaf" : "border-line-2 bg-ground"
         }`}
       >
         {done && <Ionicons name={icon} size={15} color={colors.white} />}

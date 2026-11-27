@@ -1,13 +1,14 @@
-import { ShopRewardsGroup } from "@/components/customer/ShopRewardsGroup"
+import { CodeSheet } from "@/components/customer/CodeSheet"
+import { RewardTicketCard } from "@/components/customer/RewardTicketCard"
 import { EmptyState } from "@/components/EmptyState"
 import { ErrorView } from "@/components/ErrorView"
 import { LoadingView } from "@/components/LoadingView"
-import { LargeTitle } from "@/components/ui/LargeTitle"
 import { Screen } from "@/components/ui/Screen"
 import { Segmented } from "@/components/ui/Segmented"
+import { SparkTitle } from "@/components/ui/SparkTitle"
 import { useStoreOverviews } from "@/hooks/useStoreOverviews"
 import { useWaitingPrizes } from "@/hooks/useWaitingPrizes"
-import { customerRewardGroups } from "@/utils/customerRewards"
+import { rewardTickets } from "@/utils/rewardTickets"
 import { FlashList } from "@shopify/flash-list"
 import { router } from "expo-router"
 import { useState } from "react"
@@ -19,35 +20,43 @@ export default function UserRewards() {
   const { storeIds, overviews, isLoading, error, refetch, isRefetching } = useStoreOverviews()
   const prizes = useWaitingPrizes({ storeIds })
   const [tab, setTab] = useState<Tab>("ready")
+  const [codeVisible, setCodeVisible] = useState(false)
+  // The shop of the ticket whose code was opened, kept while the sheet slides away
+  const [codeStoreName, setCodeStoreName] = useState("")
 
   if (isLoading) return <LoadingView />
   if (error) return <ErrorView message={error.message} />
 
-  const groups = customerRewardGroups(overviews, prizes.byStore)
+  const tickets = rewardTickets(overviews, prizes.byStore)
 
   return (
     <Screen>
-      <LargeTitle title="Rewards" />
-      <View className="mx-4 mt-[14px]">
+      <SparkTitle title="Rewards" />
+      <View className="mx-4 mt-[10px]">
         <Segmented
           options={[
-            { value: "ready", label: `Ready (${groups.readyCount})` },
-            { value: "onTheWay", label: `On the way (${groups.onTheWayCount})` },
+            { value: "ready", label: "Ready", count: tickets.ready.length },
+            { value: "onTheWay", label: "On the way", count: tickets.onTheWay.length },
           ]}
           value={tab}
           onChange={setTab}
         />
       </View>
       <FlashList
-        data={tab === "ready" ? groups.ready : groups.onTheWay}
-        keyExtractor={(item) => item.storeId}
-        contentContainerStyle={{ paddingBottom: 24 }}
-        renderItem={({ item }) => (
-          <ShopRewardsGroup
-            group={item}
-            ready={tab === "ready"}
-            onOpen={(rewardId) => router.push({ pathname: "/user/reward/[rewardId]", params: { rewardId } })}
-          />
+        data={tab === "ready" ? tickets.ready : tickets.onTheWay}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 14, paddingBottom: 24 }}
+        renderItem={({ item, index }) => (
+          <View className={index > 0 ? "mt-[14px]" : ""}>
+            <RewardTicketCard
+              ticket={item}
+              onOpen={() => router.push({ pathname: "/user/reward/[rewardId]", params: { rewardId: item.rewardId } })}
+              onShowCode={() => {
+                setCodeStoreName(item.storeName)
+                setCodeVisible(true)
+              }}
+            />
+          </View>
         )}
         ListEmptyComponent={
           tab === "ready" ? (
@@ -59,6 +68,7 @@ export default function UserRewards() {
         onRefresh={() => Promise.all([refetch(), prizes.refetch()])}
         refreshing={isRefetching || prizes.isRefetching}
       />
+      <CodeSheet visible={codeVisible} onClose={() => setCodeVisible(false)} storeName={codeStoreName} />
     </Screen>
   )
 }

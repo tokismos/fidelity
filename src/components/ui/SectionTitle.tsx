@@ -21,7 +21,7 @@ export const SectionTitle = ({ title, actionLabel, onAction }: Props) => (
         hitSlop={{ top: 14, bottom: 14, left: 12, right: 12 }}
         className="active:opacity-60"
       >
-        <AppText weight="bold" className="text-[13px] text-rose-ink">
+        <AppText weight="bold" className="text-[13px] text-leaf-ink">
           {actionLabel}
         </AppText>
       </Pressable>

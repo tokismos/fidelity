@@ -1,0 +1,28 @@
+// The drawings built into the app. A shop and a reward each show one (saved in their `picture` column).
+export type DrawingName =
+  | "shop"
+  | "bag"
+  | "gift"
+  | "tag"
+  | "star"
+  | "shirt"
+  | "shoe"
+  | "phone"
+  | "book"
+  | "scissors"
+  | "polish"
+  | "flower"
+  | "car"
+  | "paw"
+  | "dumbbell"
+  | "vape"
+  | "coffee"
+  | "croissant"
+  | "cupcake"
+  | "pizza"
+  | "burger"
+  | "icecream"
+  | "apple"
+
+// The pastel fills a card can take
+export type PastelTone = "peach" | "butter" | "blush" | "mint"

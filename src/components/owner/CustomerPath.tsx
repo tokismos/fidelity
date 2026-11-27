@@ -34,7 +34,7 @@ export const CustomerPath = ({ path, points, onGive }: Props) => (
           <Card>
             <ListRow
               title={item.reward.title}
-              trailing={<Chip label="Ready" tone="rose" />}
+              trailing={<Chip label="Ready" tone="leaf" />}
               showChevron
               onPress={() => onGive({ kind: "reward", item })}
               accessibilityLabel={`${item.reward.title}, ready to give`}
@@ -48,7 +48,7 @@ export const CustomerPath = ({ path, points, onGive }: Props) => (
             <ListRow
               title={prize.reward?.title ?? "Prize"}
               subtitle="Won on the wheel"
-              trailing={<Chip label="Ready" tone="rose" />}
+              trailing={<Chip label="Ready" tone="leaf" />}
               showChevron
               onPress={() => onGive({ kind: "prize", prize })}
             />
