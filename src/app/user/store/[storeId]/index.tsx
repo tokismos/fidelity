@@ -1,14 +1,12 @@
 import { CodeSheet } from "@/components/customer/CodeSheet"
-import { ShopHero } from "@/components/customer/ShopHero"
+import { GoogleWalletButton } from "@/components/customer/GoogleWalletButton"
+import { ShopHeader } from "@/components/customer/ShopHeader"
 import { ShopPoints } from "@/components/customer/ShopPoints"
-import { ShopTiles } from "@/components/customer/ShopTiles"
-import { StoreExtras } from "@/components/customer/StoreExtras"
-import { StorePath } from "@/components/customer/StorePath"
-import { WheelBanner } from "@/components/customer/WheelBanner"
+import { ShopRewardList } from "@/components/customer/ShopRewardList"
+import { WheelButton } from "@/components/customer/WheelButton"
 import { ErrorView } from "@/components/ErrorView"
 import { LoadingView } from "@/components/LoadingView"
 import { PromotionChip } from "@/components/PromotionChip"
-import { AppText } from "@/components/ui/AppText"
 import { Button } from "@/components/ui/Button"
 import { Screen } from "@/components/ui/Screen"
 import { useAuth } from "@/hooks/useAuth"
@@ -18,13 +16,13 @@ import { useGetUserStores } from "@/hooks/useGetUserStores"
 import { useGetWheelSlices } from "@/hooks/useGetWheelSlices"
 import { useGetWheelSpins } from "@/hooks/useGetWheelSpins"
 import { useNow } from "@/hooks/useNow"
-import { shopDrawing } from "@/utils/drawings"
+import { shopDrawing, shopTone } from "@/utils/drawings"
 import { buildPath } from "@/utils/path"
 import { activePromotion } from "@/utils/promotions"
 import { isWheelReady, nextSpinAt, spinWaitLabel } from "@/utils/wheel"
 import { router, useLocalSearchParams } from "expo-router"
 import { useState } from "react"
-import { RefreshControl, ScrollView, View } from "react-native"
+import { RefreshControl, ScrollView } from "react-native"
 
 export default function UserStore() {
   const { storeId } = useLocalSearchParams<{ storeId: string }>()
@@ -39,9 +37,11 @@ export default function UserStore() {
   const wheelSpins = useGetWheelSpins({ userId, storeId })
 
   if (customer.isLoading) return <LoadingView />
-  if (customer.error) return <ErrorView message={customer.error.message} />
+  if (customer.error) return <ErrorView message={customer.error.message} onRetry={customer.refetch} />
 
-  const store = userStores?.find((userStore) => userStore.store.id === storeId)?.store
+  // The place of the shop in the customer's list gives its color, the same as on "Your cards"
+  const storeIndex = (userStores ?? []).findIndex((userStore) => userStore.store.id === storeId)
+  const store = userStores?.[storeIndex]?.store
   const spins = wheelSpins.data ?? []
   const path = buildPath({ items: customer.items, points: customer.points, prizes: spins })
   const promotion = activePromotion(promotions.data ?? [], storeId, now)
@@ -51,7 +51,7 @@ export default function UserStore() {
   const canSpin = hasWheel && !waitLabel
   const prizeCount = path.prizes.length
   const prizesLine = prizeCount > 0 ? `${prizeCount} ${prizeCount === 1 ? "prize" : "prizes"} waiting` : null
-  const wheelTileLine = canSpin ? prizesLine : (prizesLine ?? waitLabel)
+  const wheelLine = canSpin ? prizesLine : (prizesLine ?? waitLabel)
 
   const openReward = (rewardId: string) => router.push({ pathname: "/user/reward/[rewardId]", params: { rewardId } })
   const openWheel = () => router.push({ pathname: "/user/wheel/[storeId]", params: { storeId } })
@@ -71,29 +71,19 @@ export default function UserStore() {
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={customer.isRefetching} onRefresh={refresh} />}
       >
-        <View>
-          <ShopHero picture={shopDrawing(store?.picture)} />
-          {!!store?.name && (
-            <AppText
-              weight="black"
-              numberOfLines={2}
-              accessibilityRole="header"
-              className="mt-2 px-6 text-center text-[30px] leading-[35px] tracking-[-0.4px]"
-            >
-              {store.name}
-            </AppText>
-          )}
-          <ShopPoints points={customer.points} />
-          {promotion && (
-            <View className="mt-1 items-center">
-              <PromotionChip promotion={promotion} timeZone={store?.timezone ?? null} now={now} />
-            </View>
-          )}
-        </View>
-        {canSpin && <WheelBanner onPress={openWheel} />}
-        <StorePath path={path} points={customer.points} onOpenReward={openReward} />
-        <StoreExtras cards={path.cards} offers={path.offers} prizes={path.prizes} onOpenReward={openReward} />
-        <ShopTiles hasWheel={hasWheel} wheelLine={wheelTileLine} onOpenHistory={openHistory} onOpenWheel={openWheel} />
+        <ShopHeader
+          name={store?.name}
+          picture={shopDrawing(store?.picture)}
+          tone={shopTone(storeIndex)}
+          onOpenHistory={openHistory}
+        />
+        <ShopPoints
+          points={customer.points}
+          trailing={promotion && <PromotionChip promotion={promotion} timeZone={store?.timezone ?? null} now={now} />}
+        />
+        <ShopRewardList path={path} points={customer.points} onOpenReward={openReward} />
+        {hasWheel && <WheelButton canSpin={canSpin} line={wheelLine} onPress={openWheel} />}
+        <GoogleWalletButton storeId={storeId} />
       </ScrollView>
       <CodeSheet visible={isCodeOpen} onClose={() => setIsCodeOpen(false)} storeName={store?.name} />
     </Screen>

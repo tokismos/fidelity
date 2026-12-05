@@ -1,8 +1,10 @@
 import { signUpWithEmail } from "@/api/signUpWithEmail"
+import { Mascot } from "@/components/Mascot"
 import { AppText } from "@/components/ui/AppText"
 import { Button } from "@/components/ui/Button"
 import { Field } from "@/components/ui/Field"
 import { IconButton } from "@/components/ui/IconButton"
+import { KadoLogo } from "@/components/ui/KadoLogo"
 import { Screen } from "@/components/ui/Screen"
 import { router } from "expo-router"
 import { useState } from "react"
@@ -45,15 +47,19 @@ export default function SignUp() {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1 bg-ground">
       <Screen edges={["top", "bottom"]} scroll>
-        <View className="h-12 flex-row items-center px-3">
+        <View className="h-[52px] flex-row items-center justify-between pl-4 pr-5">
           <IconButton icon="chevron-back" onPress={goToSignIn} accessibilityLabel="Back" />
+          <KadoLogo size={36} withName />
         </View>
 
-        <View className="px-5 pb-[22px] pt-2">
-          <AppText weight="black" accessibilityRole="header" className="text-[34px] leading-[38px] tracking-[-0.8px]">
-            Create your account
-          </AppText>
-          <AppText className="mt-[6px] text-[16px] text-ink-2">Collect points in your favorite shops.</AppText>
+        <View className="flex-row items-center pb-[14px] pl-5 pr-3 pt-2">
+          <View className="flex-1">
+            <AppText weight="black" accessibilityRole="header" className="text-[34px] leading-[38px] tracking-[-0.8px]">
+              Create your account
+            </AppText>
+            <AppText className="mt-[6px] text-[16px] text-ink-2">Collect points in your favorite shops.</AppText>
+          </View>
+          <Mascot name="hello" size={110} />
         </View>
 
         <View className="px-4">
@@ -94,7 +100,7 @@ export default function SignUp() {
           <View className="mt-[18px] flex-row items-center justify-center">
             <AppText className="text-ink-2">Already have an account? </AppText>
             <Pressable onPress={goToSignIn} accessibilityRole="link" hitSlop={12} className="active:opacity-60">
-              <AppText weight="bold" className="text-leaf-ink">
+              <AppText weight="bold" className="text-ink underline">
                 Sign in
               </AppText>
             </Pressable>

@@ -70,7 +70,7 @@ export const PhotoPicker = ({ label, image, onChange, size = "wide" }: Props) =>
           onPress={() => setIsSheetOpen(true)}
           accessibilityRole="button"
           accessibilityLabel={image ? "Change the photo" : "Add a photo"}
-          className={`h-full w-full items-center justify-center gap-[6px] overflow-hidden rounded-[18px] active:opacity-70 ${
+          className={`h-full w-full items-center justify-center gap-[6px] overflow-hidden rounded-[20px] active:opacity-70 ${
             image ? "bg-sunk" : "border-[1.5px] border-dashed border-line-2 bg-surface"
           }`}
         >

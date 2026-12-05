@@ -1,9 +1,10 @@
+import { PromotionPicture } from "@/components/program/PromotionPicture"
 import { AppText } from "@/components/ui/AppText"
 import { Card } from "@/components/ui/Card"
 import { colors } from "@/constants/colors"
 import { Promotion } from "@/types"
-import { multiplierName } from "@/utils/promotions"
 import { dayAndTime } from "@/utils/program"
+import { multiplierName } from "@/utils/promotions"
 import { formatDuration, formatTime, isSameDay, timeZoneLabel } from "@/utils/time"
 import { Ionicons } from "@expo/vector-icons"
 import { View } from "react-native"
@@ -15,7 +16,7 @@ type Props = {
   onPress: () => void
 }
 
-// The sun card of the promotion running now, with the big time left
+// The yellow card of the promotion running now, with its badge and the time left
 export const RunningPromotionCard = ({ promotion, now, timeZone, onPress }: Props) => {
   const end = new Date(promotion.ends_at)
   const endText = isSameDay(end, now, timeZone) ? `at ${formatTime(end, timeZone)}` : dayAndTime(end, now, timeZone)
@@ -25,32 +26,29 @@ export const RunningPromotionCard = ({ promotion, now, timeZone, onPress }: Prop
   return (
     <Card
       onPress={onPress}
-      accessibilityLabel={`Running now, ${name}, ${left} left`}
-      className="mx-4 mt-4 bg-sun p-[18px]"
+      accessibilityLabel={`${name} are on, ${left} left`}
+      className="mx-4 mt-4 bg-sun px-[18px] pb-[18px] pt-4"
     >
-      <View className="flex-row items-center gap-[6px] pr-10">
-        <Ionicons name="flash-outline" size={16} color={colors.ink} />
-        <AppText weight="bold" className="text-[13px]">
-          Running now
-        </AppText>
+      <View className="flex-row items-center gap-3">
+        <PromotionPicture multiplier={promotion.multiplier} size={72} />
+        <View className="min-w-0 flex-1">
+          <AppText weight="black" numberOfLines={2} className="text-[22px] leading-[26px]">
+            {name} are on
+          </AppText>
+          <AppText numberOfLines={1} className="mt-[2px] text-[14px]">
+            Ends {endText}
+            {timeZoneLabel(timeZone)}
+          </AppText>
+        </View>
+        <Ionicons name="chevron-forward" size={22} color={colors.ink} />
       </View>
-      <AppText weight="black" numberOfLines={1} className="mt-[2px] pr-10 text-[22px] tracking-[-0.3px]">
-        {name}
-      </AppText>
-      <View className="mt-[10px] flex-row items-baseline">
-        <AppText weight="black" tabular numberOfLines={1} className="text-[48px] leading-[50px] tracking-[-1.5px]">
+      <View className="mt-3 flex-row items-baseline gap-2 rounded-full bg-surface px-4 py-2">
+        <AppText weight="black" tabular numberOfLines={1} className="shrink text-[22px] leading-[30px]">
           {left}
         </AppText>
-        <AppText weight="bold" className="ml-1 text-[18px]">
+        <AppText weight="bold" className="text-[15px]">
           left
         </AppText>
-      </View>
-      <AppText numberOfLines={1} className="mt-2 text-[14px]">
-        Ends {endText}
-        {timeZoneLabel(timeZone)}
-      </AppText>
-      <View className="absolute right-2 top-[10px] h-11 w-11 items-center justify-center">
-        <Ionicons name="chevron-forward" size={22} color={colors.ink} />
       </View>
     </Card>
   )

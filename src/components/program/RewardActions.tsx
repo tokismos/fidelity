@@ -14,7 +14,7 @@ type Props = {
   onClose: () => void
 }
 
-const showError = (error: Error) => Alert.alert("Something went wrong", error.message)
+const showError = (error: Error) => Alert.alert("Could not change the reward", error.message)
 
 // The content of the reward sheet. It is mounted each time the sheet opens, so the switch starts from the saved status
 export const RewardActions = ({ reward, onClose }: Props) => {

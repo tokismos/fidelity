@@ -6,58 +6,54 @@ module.exports = {
     extend: {
       colors: {
         // Design tokens. Keep in sync with src/constants/colors.ts
-        ground: "#FFF5EA",
-        surface: "#FFFDF9",
-        sunk: "#F6E6D4",
+        ground: "#F4F4F3",
+        surface: "#FFFFFF",
+        sunk: "#E9E9E6",
         ink: {
-          DEFAULT: "#5A2F1B",
-          2: "#8A5F48",
-          3: "#AD8A76",
+          DEFAULT: "#1A1A1A",
+          2: "#5C5C59",
+          3: "#8C8C88",
         },
         line: {
-          DEFAULT: "#F0DDC8",
-          2: "#DFC2A7",
+          DEFAULT: "#E2E2DF",
+          2: "#CBCBC7",
         },
-        // Green: ready, reached, progress
+        // Green: ready, reached, progress. `bright` is the shop color, never behind small text
         leaf: {
-          DEFAULT: "#3A8347",
-          mid: "#86C98A",
-          soft: "#CDEBC0",
-          ink: "#2C6A38",
+          DEFAULT: "#37831C",
+          bright: "#5BB03A",
+          mid: "#8FD072",
+          soft: "#DDF2D2",
+          ink: "#2A6A14",
         },
-        // Yellow: promotions and the prize wheel
+        // Yellow: number tags, promotions and the prize wheel
         sun: {
-          DEFAULT: "#F8CF5F",
-          soft: "#FDEDB6",
+          DEFAULT: "#F9D23C",
+          soft: "#FDEFB4",
         },
-        // Pastel card fills. `deep` is the same color a step darker, for edges and small parts
-        peach: {
-          DEFAULT: "#FBD5C5",
-          deep: "#F4B49C",
+        // Purple and orange red: shop colors, with green and yellow
+        grape: {
+          DEFAULT: "#B32BC2",
+          soft: "#F4DAF7",
         },
-        butter: {
-          DEFAULT: "#FCEBB4",
-          deep: "#F3D27A",
+        tomato: {
+          DEFAULT: "#E5562D",
+          soft: "#FBDDD2",
+          // The loader on a black button
+          bright: "#FF7A52",
         },
-        blush: {
-          DEFAULT: "#FBD3DA",
-          deep: "#F0A3B4",
-        },
-        mint: {
-          DEFAULT: "#D5EFCB",
-          deep: "#A9D99A",
-        },
-        // Pink: the "you are here" pin and hearts
-        berry: "#E8648A",
         danger: {
-          DEFAULT: "#B3261E",
-          line: "#EBC4BC",
+          DEFAULT: "#C4281C",
+          line: "#F0C4BE",
         },
       },
       fontFamily: {
-        app: ["Fredoka_500Medium"],
-        "app-bold": ["Fredoka_600SemiBold"],
-        "app-black": ["Fredoka_700Bold"],
+        app: ["Gabarito_500Medium"],
+        "app-bold": ["Gabarito_600SemiBold"],
+        "app-black": ["Gabarito_800ExtraBold"],
+        // Numbers: wide digits with a slashed zero
+        num: ["MartianMono_700Bold"],
+        "num-black": ["MartianMono_800ExtraBold"],
       },
     },
   },

@@ -10,20 +10,20 @@ export default function AdminTabsLayout() {
     <Tabs screenOptions={tabScreenOptions}>
       <Tabs.Screen
         name="home"
-        options={{ title: "Home", tabBarIcon: ({ color }) => <TabBarIcon name="home-outline" color={color} /> }}
+        options={{ title: "Home", tabBarIcon: ({ focused }) => <TabBarIcon name="home-outline" focused={focused} /> }}
       />
       <Tabs.Screen
         name="customers"
-        options={{ title: "Customers", tabBarIcon: ({ color }) => <TabBarIcon name="people-outline" color={color} /> }}
+        options={{ title: "Customers", tabBarIcon: ({ focused }) => <TabBarIcon name="people-outline" focused={focused} /> }}
       />
       <Tabs.Screen name="scan" options={{ title: "Scan", tabBarButton: () => <ScanTabButton /> }} />
       <Tabs.Screen
         name="program"
-        options={{ title: "Program", tabBarIcon: ({ color }) => <TabBarIcon name="star-outline" color={color} /> }}
+        options={{ title: "Program", tabBarIcon: ({ focused }) => <TabBarIcon name="star-outline" focused={focused} /> }}
       />
       <Tabs.Screen
         name="store"
-        options={{ title: "Store", tabBarIcon: ({ color }) => <TabBarIcon name="storefront-outline" color={color} /> }}
+        options={{ title: "Store", tabBarIcon: ({ focused }) => <TabBarIcon name="storefront-outline" focused={focused} /> }}
       />
     </Tabs>
   )

@@ -36,7 +36,8 @@ export const CreateStoreForm = ({ isPending, onSubmit }: Props) => {
           label="Picture"
           value={picture}
           onChange={setPicture}
-          hint="Customers see this drawing on your card."
+          firstGroup="shops"
+          hint="Customers see this picture on your card."
         />
         <PhotoPicker label="Store photo" image={imageUri} onChange={setImageUri} size="wide" />
       </View>

@@ -4,13 +4,13 @@ import { LoadingView } from "@/components/LoadingView"
 import { NewPromotionSheet } from "@/components/program/NewPromotionSheet"
 import { PastPromotionsSheet } from "@/components/program/PastPromotionsSheet"
 import { PromotionActionsSheet } from "@/components/program/PromotionActionsSheet"
+import { PromotionPicture } from "@/components/program/PromotionPicture"
 import { RunningPromotionCard } from "@/components/program/RunningPromotionCard"
 import { Button } from "@/components/ui/Button"
 import { Card } from "@/components/ui/Card"
 import { ListRow } from "@/components/ui/ListRow"
 import { Screen } from "@/components/ui/Screen"
 import { SectionTitle } from "@/components/ui/SectionTitle"
-import { Tile } from "@/components/ui/Tile"
 import { useGetPromotions } from "@/hooks/useGetPromotions"
 import { useNow } from "@/hooks/useNow"
 import { Promotion } from "@/types"
@@ -34,7 +34,7 @@ export const ProgramPromotions = ({ storeId, timeZone }: Props) => {
   const [selected, setSelected] = useState<Promotion | null>(null)
 
   if (promotions.isLoading) return <LoadingView />
-  if (promotions.error) return <ErrorView message={promotions.error.message} />
+  if (promotions.error) return <ErrorView message={promotions.error.message} onRetry={() => promotions.refetch()} />
 
   const all = promotions.data ?? []
   const running = activePromotion(all, storeId, now)
@@ -59,7 +59,7 @@ export const ProgramPromotions = ({ storeId, timeZone }: Props) => {
     >
       {!running && !next && (
         <EmptyState
-          icon="flash-outline"
+          mascot="promotion"
           title="No promotion right now"
           message="Start one to give double or triple points."
         />
@@ -76,7 +76,7 @@ export const ProgramPromotions = ({ storeId, timeZone }: Props) => {
             <ListRow
               title={multiplierName(next.multiplier)}
               subtitle={dayAndTime(new Date(next.starts_at), now, timeZone)}
-              leading={<Tile icon="calendar-outline" />}
+              leading={<PromotionPicture multiplier={next.multiplier} size={44} />}
               showChevron
               onPress={() => openActions(next)}
             />

@@ -1,10 +1,11 @@
+import { PointsChangeCard } from "@/components/owner/PointsChangeCard"
 import { AppText } from "@/components/ui/AppText"
 import { Button } from "@/components/ui/Button"
 import { Card } from "@/components/ui/Card"
+import { PictureBadge } from "@/components/ui/PictureBadge"
 import { Sheet } from "@/components/ui/Sheet"
-import { colors } from "@/constants/colors"
-import { RewardWithProgress, WheelSpin } from "@/types"
-import { Ionicons } from "@expo/vector-icons"
+import { DrawingName, RewardWithProgress, WheelSpin } from "@/types"
+import { rewardDrawing } from "@/utils/drawings"
 import { useRef } from "react"
 import { View } from "react-native"
 
@@ -24,6 +25,12 @@ type Props = {
 export const giveTargetTitle = (target: GiveTarget) =>
   target.kind === "reward" ? target.item.reward.title : (target.prize.reward?.title ?? "the prize")
 
+// The picture of what is given: the reward's own, or the wheel for a prize with no reward left
+const givePicture = (target: GiveTarget): DrawingName => {
+  if (target.kind === "reward") return rewardDrawing(target.item.reward)
+  return target.prize.reward ? rewardDrawing(target.prize.reward) : "wheel"
+}
+
 // The line that says what giving it does, for everything that is not a points reward
 const giveNote = (target: GiveTarget) => {
   if (target.kind === "prize") return "Won on the wheel. It costs no points."
@@ -33,34 +40,6 @@ const giveNote = (target: GiveTarget) => {
     return `Give it only when the customer buys a ${reward.config.item_name}.`
   return null
 }
-
-const PointsChange = ({ points, cost }: { points: number; cost: number }) => (
-  <Card className="px-[18px] pt-[22px]">
-    <View className="flex-row items-center">
-      <View className="flex-1 items-center">
-        <AppText weight="black" tabular className="text-[46px] leading-[48px] tracking-[-1.5px] text-ink-3">
-          {points}
-        </AppText>
-        <AppText className="mt-[6px] text-[13px] text-ink-2">points now</AppText>
-      </View>
-      <Ionicons name="chevron-forward" size={24} color={colors.ink3} />
-      <View className="flex-1 items-center">
-        <AppText weight="black" tabular className="text-[46px] leading-[48px] tracking-[-1.5px]">
-          {points - cost}
-        </AppText>
-        <AppText className="mt-[6px] text-[13px] text-ink-2">points after</AppText>
-      </View>
-    </View>
-    <View className="mt-5 border-t border-ground pb-4 pt-[14px]">
-      <AppText className="text-center">
-        <AppText weight="bold" tabular>
-          {cost} points
-        </AppText>{" "}
-        will be taken
-      </AppText>
-    </View>
-  </Card>
-)
 
 // Asks before giving a reward. A points reward shows the points before and after.
 export const GiveRewardSheet = ({ target, onClose, points, isPending, onGive }: Props) => {
@@ -76,9 +55,14 @@ export const GiveRewardSheet = ({ target, onClose, points, isPending, onGive }: 
   const cost = shown.kind === "reward" && shown.item.progress.unit === "points" ? shown.item.progress.target : null
 
   return (
-    <Sheet visible={!!target} onClose={onClose} title={`Give ${title}?`}>
+    <Sheet
+      visible={!!target}
+      onClose={onClose}
+      title={`Give ${title}?`}
+      icon={<PictureBadge name={givePicture(shown)} size={84} />}
+    >
       {cost !== null ? (
-        <PointsChange points={points} cost={cost} />
+        <PointsChangeCard points={points} cost={cost} />
       ) : (
         note && (
           <Card className="px-[18px] py-5">

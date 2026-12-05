@@ -15,7 +15,7 @@ type Props = {
   readyMessage: string
 }
 
-const RING_SIZE = 190
+const RING_SIZE = 180
 
 // Where the customer stands on a reward: ready, still to go, or already received, with what to do next under it
 export const RewardStateCard = ({ progress, readyMessage }: Props) => {
@@ -45,13 +45,13 @@ export const RewardStateCard = ({ progress, readyMessage }: Props) => {
         accessibilityLabel="Ready"
         className="h-[150px] w-[150px] items-center justify-center rounded-full bg-leaf-soft"
       >
-        <Ionicons name="checkmark" size={84} color={colors.leaf} />
+        <Ionicons name="checkmark" size={80} color={colors.leaf} />
       </View>
     )
   } else if (isReady) {
     picture = (
       <ProgressRing value={1} size={RING_SIZE} accessibilityLabel="Ready">
-        <Ionicons name="checkmark" size={96} color={colors.leaf} />
+        <Ionicons name="checkmark" size={88} color={colors.leaf} />
       </ProgressRing>
     )
   } else {
@@ -61,10 +61,16 @@ export const RewardStateCard = ({ progress, readyMessage }: Props) => {
         size={RING_SIZE}
         accessibilityLabel={`${progress.current} of ${progress.target} ${unitLabel}`}
       >
-        <AppText weight="black" tabular className="text-[44px] leading-[50px]">
+        <AppText
+          weight="black"
+          tabular
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          className="px-6 text-[34px] leading-[42px]"
+        >
           {progress.current}
         </AppText>
-        <AppText weight="bold" tabular className="text-[22px] leading-[26px]">
+        <AppText weight="bold" numberOfLines={1} className="text-[16px] leading-[20px] text-ink-2">
           of {progress.target}
         </AppText>
       </ProgressRing>
@@ -75,13 +81,13 @@ export const RewardStateCard = ({ progress, readyMessage }: Props) => {
     <View className="gap-4">
       <Card className="mx-4 items-center gap-4 p-[22px]">
         {picture}
-        <View className="h-10 justify-center rounded-full bg-leaf-soft px-5">
-          <AppText weight="bold" className="text-[18px]">
+        <View className={`min-h-[40px] justify-center rounded-full px-5 py-1 ${isReady ? "bg-leaf-soft" : "bg-sunk"}`}>
+          <AppText weight="bold" className={`text-[17px] ${isReady ? "text-leaf-ink" : "text-ink"}`}>
             {isReady ? "Ready" : toGoLine(progress)}
           </AppText>
         </View>
       </Card>
-      <AppText className="mx-6 text-center text-[17px]">
+      <AppText className="mx-6 text-center text-[16px] leading-[22px] text-ink-2">
         {isReady ? readyMessage : `Show your code at the counter ${nextStep}`}
       </AppText>
     </View>

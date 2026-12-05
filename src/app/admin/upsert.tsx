@@ -31,7 +31,7 @@ export default function UpsertReward() {
   const { type, rewardId } = useLocalSearchParams<{ type: RewardType; rewardId?: string }>()
   const isEditMode = !!rewardId
 
-  const { data: reward, isLoading, error } = useGetReward({ rewardId })
+  const { data: reward, isLoading, error, refetch } = useGetReward({ rewardId })
   const { addReward, isPending: isAdding } = useAddReward()
   const { updateReward, isPending: isUpdating } = useUpdateReward()
   const [values, setValues] = useState<RewardFormValues>(() => newRewardForm(type))
@@ -65,7 +65,7 @@ export default function UpsertReward() {
 
   if (!REWARD_TYPE_INFO[type]) return <ErrorView message="Unknown reward type." />
   if (isEditMode && isLoading) return <LoadingView />
-  if (error) return <ErrorView message={error.message} />
+  if (error) return <ErrorView message={error.message} onRetry={() => refetch()} />
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1 bg-ground">
@@ -98,7 +98,8 @@ export default function UpsertReward() {
           label="Picture"
           value={toDrawingName(values.picture) ?? defaultRewardDrawing(type)}
           onChange={(picture) => setValues((previous) => ({ ...previous, picture }))}
-          hint="Customers see this drawing with the reward."
+          firstGroup="rewards"
+          hint="Customers see this picture with the reward."
         />
         <MoreRewardOptions
           values={values}

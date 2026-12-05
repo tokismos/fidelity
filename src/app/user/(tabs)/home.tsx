@@ -1,6 +1,6 @@
 import { CodeSheet } from "@/components/customer/CodeSheet"
-import { Greeting } from "@/components/customer/Greeting"
-import { ShopCard } from "@/components/customer/ShopCard"
+import { HomeTop } from "@/components/customer/HomeTop"
+import { ShopRow } from "@/components/customer/ShopRow"
 import { EmptyState } from "@/components/EmptyState"
 import { ErrorView } from "@/components/ErrorView"
 import { LoadingView } from "@/components/LoadingView"
@@ -30,31 +30,46 @@ export default function UserHome() {
   const firstName = customerName(profile ?? { email }).split(/\s+/)[0]
 
   if (isLoading) return <LoadingView />
-  if (error) return <ErrorView message={error.message} />
+  if (error) return <ErrorView message={error.message} onRetry={refetch} />
+
+  const prizeCount = (storeId: string) => prizes.byStore[storeId]?.length ?? 0
+  const readyCount = overviews.reduce(
+    (sum, overview) => sum + overview.readyCount + prizeCount(overview.userStore.store.id),
+    0,
+  )
 
   return (
     <Screen>
-      <Greeting firstName={firstName} title="My cards" />
       <FlashList
         data={overviews}
         keyExtractor={(item) => item.userStore.id}
-        contentContainerStyle={{ paddingHorizontal: 16, paddingTop: 14, paddingBottom: 24 }}
-        ItemSeparatorComponent={() => <View className="h-[14px]" />}
-        renderItem={({ item, index }) => (
-          <ShopCard
-            overview={item}
-            index={index}
-            prizeCount={prizes.byStore[item.userStore.store.id]?.length ?? 0}
-            promotion={activePromotion(promotions.data ?? [], item.userStore.store.id, now)}
-            onPress={() =>
-              router.push({ pathname: "/user/store/[storeId]", params: { storeId: item.userStore.store.id } })
-            }
+        contentContainerStyle={{ paddingBottom: 24 }}
+        ListHeaderComponent={
+          <HomeTop
+            firstName={firstName}
+            overviews={overviews}
+            readyCount={readyCount}
+            onShowCode={() => setIsCodeOpen(true)}
           />
+        }
+        ItemSeparatorComponent={() => <View className="h-[10px]" />}
+        renderItem={({ item, index }) => (
+          <View className="px-4">
+            <ShopRow
+              overview={item}
+              index={index}
+              prizeCount={prizeCount(item.userStore.store.id)}
+              promotion={activePromotion(promotions.data ?? [], item.userStore.store.id, now)}
+              onPress={() =>
+                router.push({ pathname: "/user/store/[storeId]", params: { storeId: item.userStore.store.id } })
+              }
+            />
+          </View>
         )}
         ListEmptyComponent={
-          <View>
+          <View className="px-4">
             <EmptyState
-              icon="card-outline"
+              mascot="no-cards"
               title="No cards yet"
               message="Show your code in a shop to get your first card."
             />

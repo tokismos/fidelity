@@ -19,8 +19,14 @@ const progressNote = ({ current, target, isReady, isFinished }: RewardProgress) 
 export const PurchaseCard = ({ progress }: Props) => (
   <Card className="px-[22px] pb-[26px] pt-7">
     <PurchaseDots total={progress.target} filled={progress.current} size="l" />
-    <AppText weight="black" tabular className="mt-7 text-[44px] leading-[46px] tracking-[-1.4px]">
-      {progress.current} of {progress.target}
+    <AppText weight="black" className="mt-7 text-[28px] leading-[36px]">
+      <AppText weight="black" tabular className="text-[30px] leading-[36px]">
+        {progress.current}
+      </AppText>
+      {" of "}
+      <AppText weight="black" tabular className="text-[30px] leading-[36px]">
+        {progress.target}
+      </AppText>
     </AppText>
     <AppText className="mt-[6px] text-ink-2">{progressNote(progress)}</AppText>
   </Card>

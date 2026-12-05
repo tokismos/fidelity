@@ -1,6 +1,6 @@
-import { DrawingName, PastelTone, Reward, RewardProgress, StoreOverview, WheelSpin } from "@/types"
+import { DrawingName, Reward, RewardProgress, ShopTone, StoreOverview, WheelSpin } from "@/types"
 import { toGoLine } from "@/utils/customerRewards"
-import { defaultRewardDrawing, pastelTone, rewardDrawing, toDrawingName } from "@/utils/drawings"
+import { defaultRewardDrawing, rewardDrawing, shopTone, toDrawingName } from "@/utils/drawings"
 
 // One reward card of the customer's Rewards tab
 export type RewardTicket = {
@@ -9,8 +9,8 @@ export type RewardTicket = {
   title: string
   storeId: string
   storeName: string
-  // The card color of the shop, the same as on "My cards"
-  tone: PastelTone
+  // The color of the shop, the same as on "Your cards"
+  tone: ShopTone
   drawing: DrawingName
   // Won on the prize wheel: ready, whatever the points
   fromWheel: boolean
@@ -39,7 +39,7 @@ export const rewardTickets = (overviews: StoreOverview[], prizesByStore: Record<
   const onTheWay: RewardTicket[] = []
 
   overviews.forEach(({ userStore, items }, index) => {
-    const store = { storeId: userStore.store.id, storeName: userStore.store.name, tone: pastelTone(index) }
+    const store = { storeId: userStore.store.id, storeName: userStore.store.name, tone: shopTone(index) }
     const open = items.filter((item) => !item.progress.isFinished)
 
     const ticket = ({ reward, progress }: (typeof open)[number]): RewardTicket => ({

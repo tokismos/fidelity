@@ -17,6 +17,15 @@ export const describeReward = (reward: Reward) => {
   }
 }
 
+// The cheapest reward paid with points: a customer with at least this many points can get something.
+// One time rewards are left out, the customer may already have received them. null when there is none.
+export const cheapestRewardCost = (rewards: Reward[]) => {
+  const costs = rewards.flatMap((reward) =>
+    !reward.is_one_time && "points_needed_value" in reward.config ? [reward.config.points_needed_value] : [],
+  )
+  return costs.length > 0 ? Math.min(...costs) : null
+}
+
 export const getRewardProgress = (
   reward: Reward,
   points: number,

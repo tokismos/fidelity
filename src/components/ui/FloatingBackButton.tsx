@@ -18,7 +18,7 @@ export const FloatingBackButton = ({ onPress }: Props) => {
       onPress={onPress ?? (() => router.back())}
       accessibilityRole="button"
       accessibilityLabel="Back"
-      className="absolute left-3 z-10 h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-line bg-surface active:opacity-70"
+      className="absolute left-3 z-10 h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-line-2 bg-surface active:opacity-70"
       style={{ top: insets.top + 4 }}
     >
       <Ionicons name="chevron-back" size={22} color={colors.ink} />

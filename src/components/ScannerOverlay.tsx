@@ -32,6 +32,7 @@ export const ScannerOverlay = ({ isTorchOn, onToggleTorch, onClose, hint, childr
             icon={isTorchOn ? "flashlight" : "flashlight-outline"}
             onPress={onToggleTorch}
             accessibilityLabel={isTorchOn ? "Turn the torch off" : "Turn the torch on"}
+            variant="plain"
             color={colors.white}
           />
         )

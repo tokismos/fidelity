@@ -1,3 +1,4 @@
+import { Drawing } from "@/components/drawings/Drawing"
 import { ErrorView } from "@/components/ErrorView"
 import { LoadingView } from "@/components/LoadingView"
 import { PrizeWheel } from "@/components/PrizeWheel"
@@ -28,7 +29,7 @@ export const ProgramWheel = ({ storeId }: Props) => {
   const [isSheetOpen, setIsSheetOpen] = useState(false)
 
   if (slices.isLoading) return <LoadingView />
-  if (slices.error) return <ErrorView message={slices.error.message} />
+  if (slices.error) return <ErrorView message={slices.error.message} onRetry={() => slices.refetch()} />
 
   const wheel = slices.data ?? []
   const isFull = wheel.length >= WHEEL_MAX_SLICES
@@ -58,9 +59,12 @@ export const ProgramWheel = ({ storeId }: Props) => {
             <PrizeWheel slices={wheel} size={190} landing={null} />
           </View>
         ) : (
-          <AppText className="py-6 text-center text-ink-2">
-            {`Add ${missing}${wheel.length > 0 ? " more" : ""} ${missing === 1 ? "slice" : "slices"} to show the wheel to customers.`}
-          </AppText>
+          <View className="items-center px-4 py-5">
+            <Drawing name="wheel" size={84} />
+            <AppText className="mt-3 text-center text-ink-2">
+              {`Add ${missing}${wheel.length > 0 ? " more" : ""} ${missing === 1 ? "slice" : "slices"} to show the wheel to customers.`}
+            </AppText>
+          </View>
         )}
       </Card>
 
@@ -74,13 +78,13 @@ export const ProgramWheel = ({ storeId }: Props) => {
                 title={sliceName(slice)}
                 leading={
                   <View
-                    // Every slice color is light, so a thin ring makes the dot stand out
-                    className="mx-[2px] h-[14px] w-[14px] rounded-full border-[1.5px] border-line-2"
+                    // Some slice colors are light, so a thin ring makes every dot stand out
+                    className="mx-[2px] h-[18px] w-[18px] rounded-full border-[1.5px] border-line-2"
                     style={{ backgroundColor: sliceColor(index) }}
                   />
                 }
                 trailing={
-                  <AppText weight="bold" tabular className="text-[16px]">
+                  <AppText weight="bold" tabular className="text-[14px]">
                     {sliceChance(slice, wheel)}
                   </AppText>
                 }

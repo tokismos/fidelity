@@ -37,7 +37,7 @@ export const ProgressRing = ({ value, size = 190, strokeWidth = 16, accessibilit
               cx={center}
               cy={center}
               r={radius}
-              stroke={colors.leafMid}
+              stroke={colors.leafBright}
               strokeWidth={strokeWidth}
               strokeLinecap="round"
               fill="none"

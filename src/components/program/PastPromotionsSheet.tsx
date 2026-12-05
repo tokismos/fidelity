@@ -1,3 +1,4 @@
+import { PromotionPicture } from "@/components/program/PromotionPicture"
 import { ListCard } from "@/components/ui/ListCard"
 import { ListRow } from "@/components/ui/ListRow"
 import { Sheet } from "@/components/ui/Sheet"
@@ -31,6 +32,7 @@ export const PastPromotionsSheet = ({ visible, onClose, promotions, now, timeZon
           key={promotion.id}
           title={multiplierName(promotion.multiplier)}
           subtitle={dateLine(promotion, now, timeZone)}
+          leading={<PromotionPicture multiplier={promotion.multiplier} size={40} />}
         />
       ))}
     </ListCard>

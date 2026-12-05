@@ -37,7 +37,7 @@ export default function Program() {
 
   const content = () => {
     if (store.isLoading) return <LoadingView />
-    if (store.error) return <ErrorView message={store.error.message} />
+    if (store.error) return <ErrorView message={store.error.message} onRetry={() => store.refetch()} />
     if (!store.data) return <CreateStoreFirst />
 
     const timeZone = store.data.timezone ?? deviceTimeZone()

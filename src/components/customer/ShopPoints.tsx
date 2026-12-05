@@ -1,27 +1,38 @@
-import { Sparks } from "@/components/drawings/Sparks"
+import { Drawing } from "@/components/drawings/Drawing"
 import { AppText } from "@/components/ui/AppText"
+import { ReactNode } from "react"
 import { View } from "react-native"
 
 type Props = {
   points: number
+  // Right of the points: the promotion running now
+  trailing?: ReactNode
 }
 
-// The customer's points in the shop, big and centered between two sparks
-export const ShopPoints = ({ points }: Props) => {
-  const label = points === 1 ? "point" : "points"
-
-  return (
-    <View className="flex-row items-center justify-center gap-2" accessible accessibilityLabel={`${points} ${label}`}>
-      <Sparks side="left" size={32} />
-      <View className="flex-row items-baseline gap-2">
-        <AppText weight="black" tabular className="text-[64px] leading-[72px] tracking-[-1px]">
+// The customer's points in the shop: a coin, the number in the number font, and the promotion on the right
+export const ShopPoints = ({ points, trailing }: Props) => (
+  <View className="mx-5 flex-row items-center gap-3">
+    <View
+      className="min-w-0 flex-1 flex-row items-center gap-3"
+      accessible
+      accessibilityLabel={`${points} ${points === 1 ? "point" : "points"}`}
+    >
+      <Drawing name="coin" size={52} />
+      <View className="min-w-0 flex-1">
+        <AppText weight="bold" className="text-[14px] leading-[18px] text-ink-2">
+          Your points
+        </AppText>
+        <AppText
+          weight="black"
+          tabular
+          numberOfLines={1}
+          adjustsFontSizeToFit
+          className="text-[32px] leading-[40px] tracking-[-1px]"
+        >
           {points}
         </AppText>
-        <AppText weight="bold" className="text-[28px] leading-[34px]">
-          {label}
-        </AppText>
       </View>
-      <Sparks side="right" size={32} />
     </View>
-  )
-}
+    {trailing}
+  </View>
+)

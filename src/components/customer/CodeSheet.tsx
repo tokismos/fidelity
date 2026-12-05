@@ -1,9 +1,8 @@
-import { QrCode } from "@/components/QrCode"
+import { CodeCard } from "@/components/customer/CodeCard"
 import { Button } from "@/components/ui/Button"
 import { Sheet } from "@/components/ui/Sheet"
-import { Ticket } from "@/components/ui/Ticket"
-import { colors } from "@/constants/colors"
 import { useAuth } from "@/hooks/useAuth"
+import { View } from "react-native"
 
 type Props = {
   visible: boolean
@@ -23,9 +22,9 @@ export const CodeSheet = ({ visible, onClose, storeName }: Props) => {
       title="Your code"
       subtitle={storeName ? `Show it to the cashier at ${storeName}.` : "Show it at the counter."}
     >
-      <Ticket scallops="topBottom" fill={colors.surface} stroke={colors.line2} className="mb-4 items-center px-5 py-7">
-        {userId && <QrCode value={userId} size={210} />}
-      </Ticket>
+      <View className="mb-3">
+        <CodeCard value={userId || null} size={200} />
+      </View>
       <Button title="Done" onPress={onClose} />
     </Sheet>
   )

@@ -14,9 +14,9 @@ type Props<T extends string> = {
   onChange: (value: T) => void
 }
 
-// A white pill holding the choices. The chosen one is a brown pill.
+// A grey pill holding the choices. The chosen one is a black pill.
 export const Segmented = <T extends string>({ options, value, onChange }: Props<T>) => (
-  <View accessibilityRole="tablist" className="flex-row rounded-full border-[1.5px] border-line bg-surface p-1">
+  <View accessibilityRole="tablist" className="flex-row rounded-full bg-sunk p-1">
     {options.map((option) => {
       const selected = option.value === value
       return (
@@ -32,9 +32,11 @@ export const Segmented = <T extends string>({ options, value, onChange }: Props<
             selected ? "bg-ink" : ""
           }`}
         >
+          {/* The pill has a fixed height, so its text grows only a little with the phone's text size */}
           <AppText
             weight="bold"
             numberOfLines={1}
+            maxFontSizeMultiplier={1.3}
             className={`shrink text-[15px] ${selected ? "text-white" : "text-ink"}`}
           >
             {option.label}
@@ -42,10 +44,15 @@ export const Segmented = <T extends string>({ options, value, onChange }: Props<
           {option.count !== undefined && (
             <View
               className={`h-[22px] min-w-[22px] items-center justify-center rounded-full px-[6px] ${
-                selected ? "bg-surface" : "bg-sun-soft"
+                selected ? "bg-sun" : "bg-surface"
               }`}
             >
-              <AppText weight="bold" tabular className="text-[13px] leading-[16px] text-ink">
+              <AppText
+                weight="bold"
+                tabular
+                maxFontSizeMultiplier={1.2}
+                className="text-[13px] leading-[16px] text-ink"
+              >
                 {option.count}
               </AppText>
             </View>

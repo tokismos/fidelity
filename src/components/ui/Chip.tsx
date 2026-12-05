@@ -40,7 +40,7 @@ const ICON_COLOR: Record<Tone, string> = {
 export const Chip = ({ label, tone = "ink", icon }: Props) => (
   <View className={`h-[30px] shrink-0 flex-row items-center gap-[6px] rounded-full px-3 ${TONE_CLASS[tone]}`}>
     {icon && <Ionicons name={icon} size={14} color={ICON_COLOR[tone]} />}
-    <AppText weight="bold" numberOfLines={1} className={`text-[12px] ${TEXT_CLASS[tone]}`}>
+    <AppText weight="bold" numberOfLines={1} maxFontSizeMultiplier={1.3} className={`text-[12px] ${TEXT_CLASS[tone]}`}>
       {label}
     </AppText>
   </View>

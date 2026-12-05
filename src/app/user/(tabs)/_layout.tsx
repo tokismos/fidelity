@@ -10,7 +10,7 @@ export default function UserTabsLayout() {
     <Tabs screenOptions={tabScreenOptions}>
       <Tabs.Screen
         name="home"
-        options={{ title: "Cards", tabBarIcon: ({ color }) => <TabBarIcon name="card-outline" color={color} /> }}
+        options={{ title: "Cards", tabBarIcon: ({ focused }) => <TabBarIcon name="card-outline" focused={focused} /> }}
       />
       <Tabs.Screen
         name="code"
@@ -27,7 +27,10 @@ export default function UserTabsLayout() {
       />
       <Tabs.Screen
         name="rewards"
-        options={{ title: "Rewards", tabBarIcon: ({ color }) => <TabBarIcon name="gift-outline" color={color} /> }}
+        options={{
+          title: "Rewards",
+          tabBarIcon: ({ focused }) => <TabBarIcon name="gift-outline" focused={focused} />,
+        }}
       />
     </Tabs>
   )

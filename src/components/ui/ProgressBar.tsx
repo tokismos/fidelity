@@ -7,7 +7,7 @@ type Props = {
   accessibilityLabel?: string
 }
 
-// A round white track with a green fill: the way to the next reward
+// A round grey track with a green fill: the way to the next reward
 export const ProgressBar = ({ value, accessibilityLabel }: Props) => {
   const filled = Math.min(1, Math.max(0, value))
 
@@ -16,9 +16,9 @@ export const ProgressBar = ({ value, accessibilityLabel }: Props) => {
       accessible={!!accessibilityLabel}
       accessibilityRole="progressbar"
       accessibilityLabel={accessibilityLabel}
-      className="h-[14px] overflow-hidden rounded-full border-[1.5px] border-ink/15 bg-surface"
+      className="h-[10px] overflow-hidden rounded-full bg-sunk"
     >
-      <View className="h-full rounded-full bg-leaf-mid" style={{ width: `${filled * 100}%` }} />
+      <View className="h-full rounded-full bg-leaf-bright" style={{ width: `${filled * 100}%` }} />
     </View>
   )
 }

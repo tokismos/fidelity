@@ -1,7 +1,9 @@
-import { Drawing } from "@/components/drawings/Drawing"
 import { AppText } from "@/components/ui/AppText"
 import { Card } from "@/components/ui/Card"
+import { PictureBadge } from "@/components/ui/PictureBadge"
+import { colors } from "@/constants/colors"
 import { RewardTicket } from "@/utils/rewardTickets"
+import { Ionicons } from "@expo/vector-icons"
 import { View } from "react-native"
 
 type Props = {
@@ -11,32 +13,25 @@ type Props = {
   onPress: () => void
 }
 
-// The first reward ready to claim, under the QR code of "My code"
+// The first reward ready to claim, under the QR code of "My code". Green, because it is ready.
 export const ReadyToClaimCard = ({ ticket, moreCount, onPress }: Props) => (
   <Card
     onPress={onPress}
     accessibilityLabel={`Ready to claim: ${ticket.title} at ${ticket.storeName}${
       moreCount > 0 ? `, and ${moreCount} more` : ""
     }`}
-    className="mx-4 mt-4 flex-row items-center gap-4 bg-mint p-4"
+    className="mx-4 flex-row items-center gap-3 border-[1.5px] border-leaf-bright bg-leaf-soft p-[14px]"
   >
-    <Drawing name={ticket.drawing} size={72} />
-    <View className="w-[1.5px] self-stretch bg-ink/20" />
-    <View className="flex-1">
-      <AppText weight="bold" className="text-[16px] text-ink">
-        Ready to claim:
+    <PictureBadge name={ticket.drawing} size={56} />
+    <View className="min-w-0 flex-1">
+      <AppText weight="bold" numberOfLines={2} className="text-[17px] leading-[22px]">
+        {ticket.title}
       </AppText>
-      <AppText weight="black" numberOfLines={2} className="text-[20px] leading-[24px] text-ink">
-        {ticket.title},
+      <AppText weight="bold" numberOfLines={2} className="text-[14px] leading-[19px] text-leaf-ink">
+        Ready at {ticket.storeName}
+        {moreCount > 0 ? `, and ${moreCount} more` : ""}
       </AppText>
-      <AppText weight="black" numberOfLines={1} className="text-[20px] leading-[24px] text-ink">
-        {ticket.storeName}
-      </AppText>
-      {moreCount > 0 && (
-        <AppText weight="medium" className="mt-1 text-[14px] text-ink-2">
-          and {moreCount} more
-        </AppText>
-      )}
     </View>
+    <Ionicons name="chevron-forward" size={20} color={colors.leafInk} />
   </Card>
 )

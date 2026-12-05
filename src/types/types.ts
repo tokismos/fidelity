@@ -1,4 +1,5 @@
 import { Enums, Tables } from "./database.types"
+import { DrawingName } from "./drawings"
 import { RewardConfig, RewardType, RewardWithProgress } from "./rewards"
 
 export type Id = string | null | undefined
@@ -111,7 +112,7 @@ export type TimelineEntry =
 
 // A slice of a store's prize wheel: points or a reward
 export type WheelSlice = Pick<Tables<"wheel_slices">, "id" | "points" | "reward_id" | "weight" | "weekly_limit"> & {
-  reward: { title: string } | null
+  reward: { title: string; type: RewardType; picture: string | null } | null
 }
 
 // A spin of the wheel. A reward prize waits for the store owner until given_at is set.
@@ -123,3 +124,6 @@ export type SpinResult = {
   sliceId: string
   points: number | null
 }
+
+// What the customer won on the wheel: points (already on the card) or a reward (given at the counter)
+export type WheelWin = { kind: "points"; points: number } | { kind: "reward"; title: string; picture: DrawingName }

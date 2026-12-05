@@ -28,7 +28,8 @@ export default function UserReward() {
   const { data: userStores } = useGetUserStores()
 
   if (reward.isLoading || customer.isLoading || spins.isLoading) return <LoadingView />
-  if (reward.error || !reward.data) return <ErrorView message={reward.error?.message} />
+  if (reward.error || !reward.data)
+    return <ErrorView message={reward.error?.message} onRetry={() => reward.refetch()} />
 
   const storeName = userStores?.find((userStore) => userStore.store.id === storeId)?.store.name
   // A prize won on the wheel is ready even when the reward is not in the shop's list

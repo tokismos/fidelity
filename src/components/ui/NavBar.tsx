@@ -25,7 +25,7 @@ type Props = {
 // Top space of a screen shown in an iOS modal sheet
 const MODAL_TOP = 12
 
-// Top bar of pushed screens: back button, title on the left, optional actions on the right.
+// Top bar of pushed screens: a round back button, title on the left, optional actions on the right.
 // It includes the top safe area, or a small fixed space inside a modal sheet.
 export const NavBar = ({
   title,
@@ -41,11 +41,12 @@ export const NavBar = ({
 
   return (
     <View style={{ paddingTop: inset === "modal" ? MODAL_TOP : insets.top }}>
-      <View className="h-12 flex-row items-center gap-[6px] px-3">
+      <View className="min-h-[52px] flex-row items-center gap-[10px] px-4">
         <IconButton
           icon={backIcon}
           onPress={onBack ?? (() => router.back())}
           accessibilityLabel={backIcon === "close" ? "Close" : "Back"}
+          variant={white ? "plain" : "outline"}
           color={white ? colors.white : colors.ink}
         />
         <View className="min-w-0 flex-1">

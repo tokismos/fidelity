@@ -8,8 +8,6 @@ export const stackScreenOptions: NativeStackNavigationOptions = {
   contentStyle: { backgroundColor: colors.ground },
 }
 
-// The floating tab bar: a white pill, 8 under the screen content
-export const TAB_BAR_PILL_HEIGHT = 64
-export const TAB_BAR_TOP_GAP = 8
-// Space under the pill on phones with no home indicator
-export const TAB_BAR_MIN_BOTTOM = 12
+// The tab bar: its height above the bottom safe area, and the least space kept under it
+export const TAB_BAR_HEIGHT = 62
+export const TAB_BAR_MIN_BOTTOM = 10

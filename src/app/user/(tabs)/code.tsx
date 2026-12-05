@@ -1,18 +1,16 @@
-import { QrCode } from "@/components/QrCode"
+import { CodeCard } from "@/components/customer/CodeCard"
 import { ReadyToClaimCard } from "@/components/customer/ReadyToClaimCard"
 import { AppText } from "@/components/ui/AppText"
+import { LargeTitle } from "@/components/ui/LargeTitle"
 import { LinkText } from "@/components/ui/LinkText"
 import { Screen } from "@/components/ui/Screen"
-import { SparkTitle } from "@/components/ui/SparkTitle"
-import { Ticket } from "@/components/ui/Ticket"
-import { colors } from "@/constants/colors"
 import { useAuth } from "@/hooks/useAuth"
 import { useGetProfile } from "@/hooks/useGetProfile"
 import { useStoreOverviews } from "@/hooks/useStoreOverviews"
 import { useWaitingPrizes } from "@/hooks/useWaitingPrizes"
 import { rewardTickets } from "@/utils/rewardTickets"
-import { customerName } from "@/utils/text"
 import { supabase } from "@/utils/supabase"
+import { customerName } from "@/utils/text"
 import { router } from "expo-router"
 import { Alert, View } from "react-native"
 
@@ -32,21 +30,13 @@ export default function Code() {
 
   return (
     <Screen scroll>
-      <SparkTitle title="My code" />
-      <Ticket
-        scallops="topBottom"
-        fill={colors.surface}
-        stroke={colors.line2}
-        className="mx-4 mt-2 items-center px-5 pb-6 pt-7"
-      >
-        {userId && <QrCode value={userId} size={220} />}
-        <AppText weight="black" numberOfLines={1} className="mt-4 text-center text-[26px] leading-[32px] text-ink">
-          {customerName(profile ?? { email })}
-        </AppText>
-        <AppText weight="medium" className="mt-1 text-center text-[17px] text-ink">
-          Show it at the counter.
-        </AppText>
-      </Ticket>
+      <LargeTitle title="My code" subtitle="Show it at the counter." />
+      <View className="mt-1">
+        <CodeCard value={userId || null} size={220} />
+      </View>
+      <AppText weight="black" numberOfLines={1} className="mx-5 mb-5 text-center text-[24px] leading-[30px]">
+        {customerName(profile ?? { email })}
+      </AppText>
       {firstReady && (
         <ReadyToClaimCard
           ticket={firstReady}
@@ -56,7 +46,7 @@ export default function Code() {
           }
         />
       )}
-      <View className="pt-6">
+      <View className="pt-4">
         <LinkText title="Log out" tone="quiet" onPress={confirmSignOut} />
       </View>
     </Screen>

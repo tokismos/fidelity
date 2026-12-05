@@ -1,13 +1,16 @@
+import { colors } from "@/constants/colors"
 import { Ionicons } from "@expo/vector-icons"
 import { ComponentProps } from "react"
-import { ColorValue } from "react-native"
+import { View } from "react-native"
 
 type Props = {
   name: ComponentProps<typeof Ionicons>["name"]
-  color: ColorValue
+  focused: boolean
 }
 
-// The tab bar gives a ColorValue (it can be a number or null), but the icon only takes a color string
-export const TabBarIcon = ({ name, color }: Props) => (
-  <Ionicons name={name} size={22} color={typeof color === "string" ? color : undefined} />
+// A tab icon. The tab you are on sits in a black pill with a green icon.
+export const TabBarIcon = ({ name, focused }: Props) => (
+  <View className={`h-8 w-[52px] items-center justify-center rounded-full ${focused ? "bg-ink" : ""}`}>
+    <Ionicons name={name} size={21} color={focused ? colors.leafBright : colors.ink} />
+  </View>
 )

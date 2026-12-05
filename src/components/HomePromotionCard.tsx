@@ -1,6 +1,6 @@
+import { PromotionPicture } from "@/components/program/PromotionPicture"
 import { Card } from "@/components/ui/Card"
 import { ListRow } from "@/components/ui/ListRow"
-import { Tile } from "@/components/ui/Tile"
 import { Promotion } from "@/types"
 import { multiplierName, promotionStatus } from "@/utils/promotions"
 import { DAY, formatDuration, formatTime, isSameDay, timeZoneLabel } from "@/utils/time"
@@ -45,7 +45,12 @@ export const HomePromotionCard = ({ promotion, now, timeZone }: Props) => {
       accessibilityLabel={`${title}, ${subtitle}`}
       onPress={() => router.push({ pathname: "/admin/program", params: { tab: "promotions" } })}
     >
-      <ListRow title={title} subtitle={subtitle} leading={<Tile icon="flash-outline" tone="sun" />} showChevron />
+      <ListRow
+        title={title}
+        subtitle={subtitle}
+        leading={<PromotionPicture multiplier={promotion.multiplier} size={48} />}
+        showChevron
+      />
     </Card>
   )
 }

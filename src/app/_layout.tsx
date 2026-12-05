@@ -1,7 +1,7 @@
 import "../../global.css"
 import { AuthProvider } from "@/providers/AuthProvider"
 import QueryProvider from "@/providers/QueryProvider"
-import { Fredoka_500Medium, Fredoka_600SemiBold, Fredoka_700Bold, useFonts } from "@expo-google-fonts/fredoka"
+import { useFonts } from "expo-font"
 import { Stack } from "expo-router"
 import * as SplashScreen from "expo-splash-screen"
 import { StatusBar } from "expo-status-bar"
@@ -11,7 +11,13 @@ import { useEffect } from "react"
 SplashScreen.preventAutoHideAsync()
 
 export default function RootLayout() {
-  const [fontsLoaded, fontError] = useFonts({ Fredoka_500Medium, Fredoka_600SemiBold, Fredoka_700Bold })
+  const [fontsLoaded, fontError] = useFonts({
+    Gabarito_500Medium: require("../../assets/fonts/Gabarito_500Medium.ttf"),
+    Gabarito_600SemiBold: require("../../assets/fonts/Gabarito_600SemiBold.ttf"),
+    Gabarito_800ExtraBold: require("../../assets/fonts/Gabarito_800ExtraBold.ttf"),
+    MartianMono_700Bold: require("../../assets/fonts/MartianMono_700Bold.ttf"),
+    MartianMono_800ExtraBold: require("../../assets/fonts/MartianMono_800ExtraBold.ttf"),
+  })
   const ready = fontsLoaded || !!fontError
 
   useEffect(() => {

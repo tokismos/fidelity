@@ -10,21 +10,20 @@ type Props = {
   accessibilityLabel: string
 }
 
-// The round brown button in the middle of a tab bar. It is a little taller than the white pill,
-// so it stands out above and below it.
+// The round yellow button in the middle of a tab bar. It rises above the bar, so the thumb finds it first.
 export const RaisedTabButton = ({ icon, onPress, accessibilityLabel }: Props) => (
-  <View className="flex-1 items-center justify-center">
+  <View className="flex-1 items-center">
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      className="h-[52px] items-center justify-center active:opacity-80"
+      className="-mt-[22px] active:opacity-80"
     >
       <View
-        className="h-[76px] w-[76px] items-center justify-center rounded-full border-[5px] border-ground bg-ink"
+        className="h-[68px] w-[68px] items-center justify-center rounded-full border-[4px] border-surface bg-sun"
         style={shadows.raisedButton}
       >
-        <Ionicons name={icon} size={30} color={colors.white} />
+        <Ionicons name={icon} size={28} color={colors.ink} />
       </View>
     </Pressable>
   </View>
