@@ -1,8 +1,10 @@
 import { AppText } from "@/components/ui/AppText"
 import { Card } from "@/components/ui/Card"
 import { Chip } from "@/components/ui/Chip"
+import { PictureBadge } from "@/components/ui/PictureBadge"
 import { Tile } from "@/components/ui/Tile"
 import { Reward, RewardProgress } from "@/types"
+import { rewardDrawing } from "@/utils/drawings"
 import { describeReward } from "@/utils/rewards"
 import { View } from "react-native"
 
@@ -31,10 +33,14 @@ export const RewardSummaryCard = ({ reward, progress }: Props) => {
   return (
     <Card className="items-start px-[22px] pb-[26px] pt-6">
       <View className="w-full flex-row items-center justify-between">
-        <Tile icon="gift-outline" tone={ready ? "rose" : "neutral"} size="l" imageUri={reward.config.image_path} />
-        {ready && <Chip label="Ready" tone="rose" />}
+        {reward.config.image_path ? (
+          <Tile icon="gift-outline" size="l" imageUri={reward.config.image_path} />
+        ) : (
+          <PictureBadge name={rewardDrawing(reward)} size={64} />
+        )}
+        {ready && <Chip label="Ready" tone="leaf" />}
       </View>
-      <AppText weight="black" numberOfLines={3} className="mt-5 text-[30px] leading-[34px] tracking-[-0.6px]">
+      <AppText weight="black" numberOfLines={3} className="mt-5 text-[28px] leading-[32px] tracking-[-0.4px]">
         {reward.title}
       </AppText>
       <AppText className="mt-[6px] text-ink-2">{reward.description || describeReward(reward)}</AppText>

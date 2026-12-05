@@ -10,6 +10,7 @@ import { colors } from "@/constants/colors"
 import { useGetRewards } from "@/hooks/useGetRewards"
 import { useGetStore } from "@/hooks/useGetStore"
 import { useGetStoreCustomers } from "@/hooks/useGetStoreCustomers"
+import { cheapestRewardCost } from "@/utils/rewards"
 import { customerName } from "@/utils/text"
 import { FlashList } from "@shopify/flash-list"
 import { useState } from "react"
@@ -24,7 +25,7 @@ export default function Customers() {
   const rewards = useGetRewards({ storeId, activeOnly: true })
 
   if (store.isLoading) return <LoadingView />
-  if (store.error) return <ErrorView message={store.error.message} />
+  if (store.error) return <ErrorView message={store.error.message} onRetry={() => store.refetch()} />
   if (!store.data) {
     return (
       <Screen>
@@ -34,12 +35,7 @@ export default function Customers() {
     )
   }
 
-  // The cheapest reward paid with points: a customer with at least this many points can get something.
-  // One time rewards are left out, the customer may already have received them.
-  const costs = (rewards.data ?? []).flatMap((reward) =>
-    !reward.is_one_time && "points_needed_value" in reward.config ? [reward.config.points_needed_value] : [],
-  )
-  const cheapest = costs.length > 0 ? Math.min(...costs) : null
+  const cheapest = cheapestRewardCost(rewards.data ?? [])
 
   const all = customers.data ?? []
   const query = search.trim().toLowerCase()
@@ -70,7 +66,7 @@ export default function Customers() {
       {customers.isLoading ? (
         <LoadingView />
       ) : customers.error ? (
-        <ErrorView message={customers.error.message} />
+        <ErrorView message={customers.error.message} onRetry={() => customers.refetch()} />
       ) : (
         <FlashList
           data={visible}
@@ -82,8 +78,8 @@ export default function Customers() {
           refreshControl={<RefreshControl refreshing={isRefreshing} onRefresh={refresh} tintColor={colors.ink3} />}
           renderItem={({ item, index }) => (
             <View
-              className={`mx-4 overflow-hidden bg-surface ${index === 0 ? "rounded-t-[18px]" : "border-t border-ground"} ${
-                index === visible.length - 1 ? "rounded-b-[18px]" : ""
+              className={`mx-4 overflow-hidden bg-surface ${index === 0 ? "rounded-t-[28px]" : "border-t border-ground"} ${
+                index === visible.length - 1 ? "rounded-b-[28px]" : ""
               }`}
             >
               <CustomerRow
@@ -96,10 +92,10 @@ export default function Customers() {
           )}
           ListEmptyComponent={
             query ? (
-              <EmptyState icon="search-outline" title="No customer found" message="Try another name or email." />
+              <EmptyState mascot="search" size="small" title="No customer found" message="Try another name or email." />
             ) : (
               <EmptyState
-                icon="people-outline"
+                mascot="no-customers"
                 title="No customers yet"
                 message="Scan a customer's code to add them."
               />

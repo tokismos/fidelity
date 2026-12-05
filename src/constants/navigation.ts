@@ -8,17 +8,6 @@ export const stackScreenOptions: NativeStackNavigationOptions = {
   contentStyle: { backgroundColor: colors.ground },
 }
 
-// Tab bar of both roles: white, a hairline on top, navy when active
-export const tabScreenOptions = {
-  headerShown: false,
-  tabBarActiveTintColor: colors.ink,
-  tabBarInactiveTintColor: colors.ink3,
-  tabBarLabelStyle: { fontFamily: "RedHatDisplay_700Bold", fontSize: 11 },
-  tabBarStyle: {
-    backgroundColor: colors.surface,
-    borderTopColor: colors.line,
-    borderTopWidth: 1,
-    elevation: 0,
-    shadowOpacity: 0,
-  },
-}
+// The tab bar: its height above the bottom safe area, and the least space kept under it
+export const TAB_BAR_HEIGHT = 62
+export const TAB_BAR_MIN_BOTTOM = 10

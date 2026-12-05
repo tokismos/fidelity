@@ -7,18 +7,21 @@ import { LoadingView } from "@/components/LoadingView"
 import { TodayStatsCard } from "@/components/TodayStatsCard"
 import { LargeTitle } from "@/components/ui/LargeTitle"
 import { ListCard } from "@/components/ui/ListCard"
+import { PictureBadge } from "@/components/ui/PictureBadge"
 import { Screen } from "@/components/ui/Screen"
 import { SectionTitle } from "@/components/ui/SectionTitle"
-import { Tile } from "@/components/ui/Tile"
 import { colors } from "@/constants/colors"
 import { useAddStore } from "@/hooks/useAddStore"
 import { useGetPromotions } from "@/hooks/useGetPromotions"
 import { useGetRecentCustomers } from "@/hooks/useGetRecentCustomers"
+import { useGetRewards } from "@/hooks/useGetRewards"
 import { useGetStore } from "@/hooks/useGetStore"
 import { useGetTodayStats } from "@/hooks/useGetTodayStats"
 import { useNow } from "@/hooks/useNow"
 import { useSetStoreTimezone } from "@/hooks/useSetStoreTimezone"
+import { shopDrawing } from "@/utils/drawings"
 import { activePromotion, nextPromotion } from "@/utils/promotions"
+import { cheapestRewardCost } from "@/utils/rewards"
 import { deviceTimeZone } from "@/utils/time"
 import { router } from "expo-router"
 import { useEffect, useState } from "react"
@@ -32,6 +35,8 @@ export default function AdminHome() {
   const todayStats = useGetTodayStats()
   const recentCustomers = useGetRecentCustomers(RECENT_CUSTOMERS)
   const promotions = useGetPromotions({ storeIds: store.data ? [store.data.id] : [] })
+  // Only to mark the customers who can get a reward, the same as on the Customers tab
+  const rewards = useGetRewards({ storeId: store.data?.id, activeOnly: true })
   const { addStore, isPending } = useAddStore()
   const { setStoreTimezone } = useSetStoreTimezone()
   const now = useNow()
@@ -44,7 +49,7 @@ export default function AdminHome() {
   }, [storeId, hasTimezone, setStoreTimezone])
 
   if (store.isLoading) return <LoadingView />
-  if (store.error) return <ErrorView message={store.error.message} />
+  if (store.error) return <ErrorView message={store.error.message} onRetry={() => store.refetch()} />
 
   if (!store.data) {
     return (
@@ -63,10 +68,17 @@ export default function AdminHome() {
     nextPromotion(promotions.data ?? [], store.data.id, now)
   const today = now.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", timeZone })
   const customers = recentCustomers.data ?? []
+  const cheapest = cheapestRewardCost(rewards.data ?? [])
 
   const refresh = async () => {
     setIsRefreshing(true)
-    await Promise.all([store.refetch(), todayStats.refetch(), recentCustomers.refetch(), promotions.refetch()])
+    await Promise.all([
+      store.refetch(),
+      todayStats.refetch(),
+      recentCustomers.refetch(),
+      promotions.refetch(),
+      rewards.refetch(),
+    ])
     setIsRefreshing(false)
   }
 
@@ -78,7 +90,7 @@ export default function AdminHome() {
       <LargeTitle
         title={store.data.name}
         subtitle={today}
-        leading={<Tile icon="storefront-outline" tone="white" size="l" imageUri={store.data.image_url} />}
+        leading={<PictureBadge name={shopDrawing(store.data.picture)} tone="leaf" size={56} />}
       />
 
       {promotion && (
@@ -101,12 +113,18 @@ export default function AdminHome() {
               userId={customer.user_id}
               points={customer.points}
               profile={customer.profile}
+              canAfford={cheapest !== null && customer.points >= cheapest}
             />
           ))}
         </ListCard>
       ) : (
         !recentCustomers.isLoading && (
-          <EmptyState icon="people-outline" title="No customers yet" message="Scan a customer's code to add them." />
+          <EmptyState
+            mascot="no-customers"
+            size="small"
+            title="No customers yet"
+            message="Scan a customer's code to add them."
+          />
         )
       )}
     </Screen>

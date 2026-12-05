@@ -1,3 +1,4 @@
+import { PromotionPicture } from "@/components/program/PromotionPicture"
 import { Button } from "@/components/ui/Button"
 import { Sheet } from "@/components/ui/Sheet"
 import { useEndPromotion } from "@/hooks/useEndPromotion"
@@ -44,7 +45,7 @@ export const PromotionActionsSheet = ({ visible, onClose, promotion, now, timeZo
             { promotionId: promotion.id },
             {
               onSuccess: onClose,
-              onError: (error) => Alert.alert("Something went wrong", error.message),
+              onError: (error) => Alert.alert("Could not change the promotion", error.message),
             },
           ),
       },
@@ -57,6 +58,7 @@ export const PromotionActionsSheet = ({ visible, onClose, promotion, now, timeZo
       onClose={onClose}
       title={promotion ? multiplierName(promotion.multiplier) : ""}
       subtitle={promotion ? timeLine(promotion, now, timeZone) : undefined}
+      icon={promotion ? <PromotionPicture multiplier={promotion.multiplier} size={84} /> : undefined}
     >
       <View className="gap-[10px]">
         <Button

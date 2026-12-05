@@ -23,7 +23,14 @@ export default function CustomerHistory() {
   const spins = useGetWheelSpins({ userId, storeId })
 
   if (store.isLoading || membership.isLoading) return <LoadingView />
-  if (store.error || membership.error) return <ErrorView message={(store.error ?? membership.error)?.message} />
+  if (store.error || membership.error) {
+    return (
+      <ErrorView
+        message={(store.error ?? membership.error)?.message}
+        onRetry={() => Promise.all([store.refetch(), membership.refetch()])}
+      />
+    )
+  }
 
   const name = firstName(customerName(membership.data?.profile))
 

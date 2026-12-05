@@ -43,8 +43,9 @@ export default function AdminCustomerReward() {
   const { toast, showAction, showMessage, hideToast } = useUndoToast({ userId, storeId, multiplier })
 
   if (store.isLoading || reward.isLoading || customer.isLoading) return <LoadingView />
-  if (reward.error || !reward.data) return <ErrorView message={reward.error?.message} />
-  if (customer.error) return <ErrorView message={customer.error.message} />
+  if (reward.error || !reward.data)
+    return <ErrorView message={reward.error?.message} onRetry={() => reward.refetch()} />
+  if (customer.error) return <ErrorView message={customer.error.message} onRetry={customer.refetch} />
   if (!customer.membership) return <ErrorView message="This person is not a customer of your store yet." />
 
   const name = customerName(customer.membership.profile)
@@ -54,7 +55,7 @@ export default function AdminCustomerReward() {
   const progress = item?.progress
   const isCard = reward.data.type === "BUY_N_GET_1"
   const canGive = !!item && item.progress.isReady && !item.progress.isFinished
-  const showError = (error: Error) => Alert.alert("Something went wrong", error.message)
+  const showError = (error: Error) => Alert.alert("Could not save this", error.message)
   const canRemove = isCard && !!progress && progress.current > 0 && !progress.isFinished
   // Footer button and its bottom space, the 12 above it, then the link: the toast goes above the link
   const toastAboveLink = Math.max(insets.bottom, 16) + 58 + 12 + 44 + 8
@@ -92,7 +93,7 @@ export default function AdminCustomerReward() {
   const footer = canGive ? (
     <Button
       title={isCard ? "Give the free one" : `Give ${title}`}
-      variant="rose"
+      variant="leaf"
       icon="gift-outline"
       onPress={openGive}
     />

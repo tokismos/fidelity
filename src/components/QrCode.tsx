@@ -6,7 +6,7 @@ type Props = {
   size?: number
 }
 
-// Navy on white, so it scans well. Put it on a white Card.
+// Black on a pure white square, so it scans well on any screen
 export const QrCode = ({ value, size = 210 }: Props) => (
   <QRCode value={value} size={size} color={colors.ink} backgroundColor={colors.white} />
 )

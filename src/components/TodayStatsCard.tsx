@@ -25,12 +25,12 @@ export const TodayStatsCard = ({ stats, hasError = false }: Props) => (
           key={key}
           accessible
           accessibilityLabel={`${stats ? stats[key] : "Loading"} ${label}`}
-          className={`flex-1 items-center px-1 ${index > 0 ? "border-l border-ground" : ""}`}
+          className={`min-w-0 flex-1 items-center px-2 ${index > 0 ? "border-l-[1.5px] border-line" : ""}`}
         >
-          <AppText weight="black" tabular numberOfLines={1} className="text-[30px] leading-[34px] tracking-[-0.5px]">
+          <AppText weight="black" tabular numberOfLines={1} adjustsFontSizeToFit className="text-[24px] leading-[32px]">
             {stats ? stats[key] : "–"}
           </AppText>
-          <AppText numberOfLines={1} className="text-[13px] text-ink-2">
+          <AppText numberOfLines={2} maxFontSizeMultiplier={1.4} className="text-center text-[13px] text-ink-2">
             {label}
           </AppText>
         </View>

@@ -1,4 +1,4 @@
-import { RewardFormField, RewardType } from "@/types"
+import { MascotName, RewardFormField, RewardType } from "@/types"
 import { Ionicons } from "@expo/vector-icons"
 import { ComponentProps } from "react"
 
@@ -8,6 +8,8 @@ type RewardTypeInfo = {
   title: string
   description: string
   icon: IconName
+  // The mascot picture that explains the type to the owner
+  mascot: MascotName
 }
 
 type RewardFieldInfo = {
@@ -39,26 +41,31 @@ export const REWARD_TYPE_INFO: Record<RewardType, RewardTypeInfo> = {
     title: "Free item",
     description: "Paid with points",
     icon: "gift-outline",
+    mascot: "free-item",
   },
   DISCOUNT_PERCENTAGE: {
     title: "Percent off",
     description: "Paid with points",
     icon: "pricetag-outline",
+    mascot: "percent-off",
   },
   DISCOUNT_FIX: {
     title: "Money off",
     description: "Paid with points",
     icon: "cash-outline",
+    mascot: "money-off",
   },
   BUY_N_GET_1: {
     title: "Buy some, get 1 free",
     description: "A purchase card",
-    icon: "cafe-outline",
+    icon: "ticket-outline",
+    mascot: "stamp-card",
   },
   FREE_ITEM_WITH_PURCHASE: {
     title: "Free with a purchase",
     description: "No points needed",
     icon: "bag-add-outline",
+    mascot: "free-with-purchase",
   },
 }
 
@@ -95,9 +102,9 @@ export const REWARD_FORM_FIELDS: Record<RewardType, RewardFieldInfo[]> = {
     POINTS_FIELD,
   ],
   DISCOUNT_FIX: [{ key: "discount_amount", label: "Amount off ($)", placeholder: "5", numeric: true }, POINTS_FIELD],
-  FREE_ITEM: [{ key: "item_name", label: "Free item", placeholder: "Coffee", numeric: false }, POINTS_FIELD],
+  FREE_ITEM: [{ key: "item_name", label: "Free item", placeholder: "Item name", numeric: false }, POINTS_FIELD],
   FREE_ITEM_WITH_PURCHASE: [
-    { key: "item_name", label: "Item to buy", placeholder: "Burger", numeric: false },
-    { key: "free_item_name", label: "Free item", placeholder: "Fries", numeric: false },
+    { key: "item_name", label: "Item to buy", placeholder: "Item name", numeric: false },
+    { key: "free_item_name", label: "Free item", placeholder: "Item name", numeric: false },
   ],
 }

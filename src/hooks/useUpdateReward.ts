@@ -29,6 +29,7 @@ export const useUpdateReward = () => {
         description: values.description.trim(),
         config: buildRewardConfig(type, values, imageUrl),
         isOneTime: values.is_one_time,
+        picture: values.picture,
       })
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.rewards.all }),

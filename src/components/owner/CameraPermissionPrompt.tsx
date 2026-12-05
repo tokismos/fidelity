@@ -1,7 +1,6 @@
+import { Mascot } from "@/components/Mascot"
 import { AppText } from "@/components/ui/AppText"
 import { Button } from "@/components/ui/Button"
-import { colors } from "@/constants/colors"
-import { Ionicons } from "@expo/vector-icons"
 import { Linking, View } from "react-native"
 
 type Props = {
@@ -13,8 +12,8 @@ type Props = {
 // Shown on the scanner, over the dark background, when the camera is not allowed
 export const CameraPermissionPrompt = ({ canAskAgain, onAllow }: Props) => (
   <View className="w-full items-center">
-    <Ionicons name="camera-outline" size={44} color={colors.white} />
-    <AppText weight="bold" className="mt-4 text-center text-[18px] text-white">
+    <Mascot name="camera" size={130} />
+    <AppText weight="bold" className="mt-1 text-center text-[18px] text-white">
       Allow the camera
     </AppText>
     <AppText className="mt-1 text-center text-white">

@@ -1,9 +1,12 @@
-import { wheelColors } from "@/constants/colors"
+import { wheelColors, wheelTextColors } from "@/constants/colors"
 import { WHEEL_MIN_SLICES, WHEEL_SPIN_DAYS } from "@/constants/wheel"
 import { WheelSlice, WheelSpin } from "@/types"
 import { DAY, formatDuration } from "@/utils/time"
 
 export const sliceColor = (index: number) => wheelColors[index % wheelColors.length]
+
+// The text color that reads on a slice
+export const sliceTextColor = (index: number) => wheelTextColors[index % wheelTextColors.length]
 
 // The chance of a slice, e.g. "12%" or "0.5%"
 export const sliceChance = (slice: WheelSlice, slices: WheelSlice[]) => {

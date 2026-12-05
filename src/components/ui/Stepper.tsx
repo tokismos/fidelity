@@ -60,7 +60,7 @@ export const Stepper = ({
   return (
     <View
       className={`flex-row items-center ${
-        box ? "h-[62px] justify-between rounded-2xl border-[1.5px] border-line bg-surface px-2" : "gap-[6px]"
+        box ? "h-[62px] justify-between rounded-full border-[1.5px] border-line bg-surface px-2" : "gap-[6px]"
       }`}
     >
       <Pressable
@@ -68,7 +68,7 @@ export const Stepper = ({
         disabled={value <= min}
         accessibilityRole="button"
         accessibilityLabel={`Less ${accessibilityLabel}`}
-        className="h-11 w-11 items-center justify-center rounded-full bg-ground active:opacity-60"
+        className="h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-line-2 bg-surface active:opacity-60"
       >
         <Ionicons name="remove" size={20} color={value <= min ? colors.ink3 : colors.ink} />
       </Pressable>
@@ -84,18 +84,23 @@ export const Stepper = ({
           keyboardType="number-pad"
           returnKeyType="done"
           selectTextOnFocus
+          maxFontSizeMultiplier={1.3}
           accessibilityLabel={accessibilityLabel}
-          className={`p-0 text-center font-rh-bold text-ink ${box ? "min-w-[80px] text-[22px]" : "min-w-[44px] text-[20px]"}`}
+          className={`p-0 text-center font-num text-ink ${box ? "min-w-[80px] text-[20px]" : "min-w-[44px] text-[18px]"}`}
           style={{ fontVariant: ["tabular-nums"] }}
         />
-        {unit && <AppText className="text-[12px] leading-[14px] text-ink-2">{unit}</AppText>}
+        {unit && (
+          <AppText maxFontSizeMultiplier={1.3} className="text-[12px] leading-[14px] text-ink-2">
+            {unit}
+          </AppText>
+        )}
       </View>
       <Pressable
         onPress={() => change(value + step)}
         disabled={max !== undefined && value >= max}
         accessibilityRole="button"
         accessibilityLabel={`More ${accessibilityLabel}`}
-        className="h-11 w-11 items-center justify-center rounded-full bg-ground active:opacity-60"
+        className="h-11 w-11 items-center justify-center rounded-full border-[1.5px] border-line-2 bg-surface active:opacity-60"
       >
         <Ionicons name="add" size={20} color={max !== undefined && value >= max ? colors.ink3 : colors.ink} />
       </Pressable>

@@ -9,13 +9,13 @@ type Props = {
   placeholder: string
 }
 
-// A search input with a magnifier, styled like Field but without a label
+// A search input with a magnifier: a white pill with a thin line
 export const SearchField = ({ value, onChangeText, placeholder }: Props) => {
   const [focused, setFocused] = useState(false)
 
   return (
     <View
-      className={`h-[54px] flex-row items-center gap-[10px] rounded-2xl border-[1.5px] bg-surface px-4 ${
+      className={`h-[54px] flex-row items-center gap-[10px] rounded-full border-[1.5px] bg-surface px-5 ${
         focused ? "border-ink" : "border-line"
       }`}
     >
@@ -29,9 +29,10 @@ export const SearchField = ({ value, onChangeText, placeholder }: Props) => {
         autoCapitalize="none"
         autoCorrect={false}
         returnKeyType="search"
+        maxFontSizeMultiplier={1.5}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        className="h-full flex-1 p-0 font-rh text-[16px] text-ink"
+        className="h-full flex-1 p-0 font-app text-[16px] text-ink"
       />
       {value.length > 0 && (
         <Pressable

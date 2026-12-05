@@ -11,7 +11,7 @@ export const getWheelSlices = async ({ storeId }: Props) => {
 
   const { data, error } = await supabase
     .from("wheel_slices")
-    .select("id, points, reward_id, weight, weekly_limit, reward:rewards(title)")
+    .select("id, points, reward_id, weight, weekly_limit, reward:rewards(title, type, picture)")
     .eq("store_id", storeId)
     .order("created_at")
     .order("id")

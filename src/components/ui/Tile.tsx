@@ -3,7 +3,7 @@ import { Ionicons } from "@expo/vector-icons"
 import { ComponentProps } from "react"
 import { Image, View } from "react-native"
 
-type Tone = "neutral" | "rose" | "sun" | "white"
+type Tone = "neutral" | "leaf" | "sun" | "white" | "ink" | "grape" | "tomato"
 
 type Props = {
   icon: ComponentProps<typeof Ionicons>["name"]
@@ -15,29 +15,35 @@ type Props = {
 
 const TONE_CLASS: Record<Tone, string> = {
   neutral: "bg-ground",
-  rose: "bg-rose-soft",
+  leaf: "bg-leaf-bright",
   sun: "bg-sun",
-  white: "bg-surface",
+  white: "border-[1.5px] border-line-2 bg-surface",
+  ink: "bg-ink",
+  grape: "bg-grape",
+  tomato: "bg-tomato",
 }
 
 const ICON_COLOR: Record<Tone, string> = {
   neutral: colors.ink,
-  rose: colors.roseInk,
+  leaf: colors.white,
   sun: colors.ink,
   white: colors.ink,
+  ink: colors.white,
+  grape: colors.white,
+  tomato: colors.white,
 }
 
-// Rounded square with an icon. Size m is 42 (rows), size l is 48 (next to a large title).
+// A solid circle with an icon. Size m is 44 (rows), size l is 52 (next to a large title).
 export const Tile = ({ icon, tone = "neutral", size = "m", imageUri }: Props) => (
   <View
-    className={`items-center justify-center overflow-hidden ${TONE_CLASS[tone]} ${
-      size === "l" ? "h-12 w-12 rounded-[15px]" : "h-[42px] w-[42px] rounded-[13px]"
+    className={`items-center justify-center overflow-hidden rounded-full ${TONE_CLASS[tone]} ${
+      size === "l" ? "h-[52px] w-[52px]" : "h-11 w-11"
     }`}
   >
-    {imageUri ? (
-      <Image source={{ uri: imageUri }} className="h-full w-full" accessibilityIgnoresInvertColors />
-    ) : (
-      <Ionicons name={icon} size={22} color={ICON_COLOR[tone]} />
+    {/* The photo covers the icon. While it loads, or if it fails, the icon shows. */}
+    <Ionicons name={icon} size={size === "l" ? 24 : 21} color={ICON_COLOR[tone]} />
+    {!!imageUri && (
+      <Image source={{ uri: imageUri }} className="absolute inset-0 h-full w-full" accessibilityIgnoresInvertColors />
     )}
   </View>
 )

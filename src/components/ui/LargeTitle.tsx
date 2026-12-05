@@ -27,7 +27,7 @@ export const LargeTitle = ({ title, subtitle, leading }: Props) => {
           {title}
         </AppText>
         {subtitle && (
-          <AppText numberOfLines={1} className="mt-[2px] text-[14px] text-ink-2">
+          <AppText numberOfLines={2} className="mt-[2px] text-[14px] text-ink-2">
             {subtitle}
           </AppText>
         )}

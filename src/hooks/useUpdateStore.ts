@@ -9,6 +9,7 @@ type Variables = {
   // A new photo picked on the phone, or the URL of the current one
   image?: string
   timezone?: string
+  picture?: string
 }
 
 const isUploaded = (image: string) => image.startsWith("http")
@@ -19,10 +20,10 @@ export const useUpdateStore = () => {
   const queryClient = useQueryClient()
 
   const mutation = useMutation({
-    mutationFn: async ({ name, image, timezone }: Variables) => {
+    mutationFn: async ({ name, image, timezone, picture }: Variables) => {
       const imageUrl = image && !isUploaded(image) ? await uploadImageToBucket({ uri: image, folder: "stores" }) : image
 
-      return updateStore({ storeId: store?.id, name: name?.trim(), imageUrl, timezone })
+      return updateStore({ storeId: store?.id, name: name?.trim(), imageUrl, timezone, picture })
     },
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.store.all }),
   })

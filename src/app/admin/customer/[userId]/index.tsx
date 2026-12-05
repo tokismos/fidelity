@@ -1,15 +1,15 @@
 import { ErrorView } from "@/components/ErrorView"
 import { LoadingView } from "@/components/LoadingView"
 import { ActionToast } from "@/components/owner/ActionToast"
-import { AddPointsSheet } from "@/components/owner/AddPointsSheet"
+import { CircleAction } from "@/components/owner/CircleAction"
 import { CustomerCards } from "@/components/owner/CustomerCards"
-import { CustomerMenuSheet } from "@/components/owner/CustomerMenuSheet"
-import { CustomerPath } from "@/components/owner/CustomerPath"
+import { CustomerHeader } from "@/components/owner/CustomerHeader"
+import { CustomerRewards } from "@/components/owner/CustomerRewards"
 import { GiveRewardSheet, GiveTarget, giveTargetTitle } from "@/components/owner/GiveRewardSheet"
 import { NewCustomerView } from "@/components/owner/NewCustomerView"
+import { PointsEntry } from "@/components/owner/PointsEntry"
+import { RemovePointsSheet } from "@/components/owner/RemovePointsSheet"
 import { PromotionChip } from "@/components/PromotionChip"
-import { Button } from "@/components/ui/Button"
-import { IconButton } from "@/components/ui/IconButton"
 import { NavBar } from "@/components/ui/NavBar"
 import { Screen } from "@/components/ui/Screen"
 import { useAddCustomer } from "@/hooks/useAddCustomer"
@@ -26,20 +26,17 @@ import { OperationType } from "@/types"
 import { buildPath } from "@/utils/path"
 import { activePromotion } from "@/utils/promotions"
 import { customerName } from "@/utils/text"
+import * as Haptics from "expo-haptics"
 import { router, useLocalSearchParams } from "expo-router"
 import { useState } from "react"
 import { Alert, RefreshControl, View } from "react-native"
-
-type SheetName = "points" | "menu"
-
-// Time for a sheet to slide away before the next one opens: two modals cannot open at once
-const SHEET_SWITCH_MS = 400
+import { useSafeAreaInsets } from "react-native-safe-area-context"
 
 export default function Customer() {
   const { userId } = useLocalSearchParams<{ userId: string }>()
-  const [sheet, setSheet] = useState<SheetName | null>(null)
-  const [pointsMode, setPointsMode] = useState<"add" | "remove">("add")
+  const [isRemoveOpen, setIsRemoveOpen] = useState(false)
   const [giveTarget, setGiveTarget] = useState<GiveTarget | null>(null)
+  const insets = useSafeAreaInsets()
 
   const store = useGetStore()
   const storeId = store.data?.id
@@ -57,10 +54,17 @@ export default function Customer() {
   const { toast, showAction, showMessage, hideToast } = useUndoToast({ userId, storeId, multiplier })
 
   if (store.isLoading || customer.isLoading) return <LoadingView />
-  if (store.error || customer.error) return <ErrorView message={(store.error ?? customer.error)?.message} />
+  if (store.error || customer.error) {
+    return (
+      <ErrorView
+        message={(store.error ?? customer.error)?.message}
+        onRetry={() => Promise.all([store.refetch(), customer.refetch()])}
+      />
+    )
+  }
 
   const storeName = store.data?.name ?? "your store"
-  const showError = (error: Error) => Alert.alert("Something went wrong", error.message)
+  const showError = (error: Error) => Alert.alert("Could not save this", error.message)
 
   if (!customer.membership) {
     return (
@@ -80,25 +84,14 @@ export default function Customer() {
   const name = customerName(customer.membership.profile)
   const path = buildPath({ items: customer.items, points: customer.points, prizes: spins.data ?? [] })
 
-  const openAddPoints = () => {
-    setPointsMode("add")
-    setSheet("points")
-  }
-
-  const openRemovePoints = () => {
-    setSheet(null)
-    setPointsMode("remove")
-    setTimeout(() => setSheet("points"), SHEET_SWITCH_MS)
-  }
-
-  const changePoints = (amount: number) => {
-    const operationType: OperationType = pointsMode === "remove" ? "subtract" : "add"
+  const changePoints = (amount: number, operationType: Extract<OperationType, "add" | "subtract">) => {
     const save = () =>
       updatePoints(
         { userId, storeId, amount, operationType },
         {
           onSuccess: (result) => {
-            setSheet(null)
+            setIsRemoveOpen(false)
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
             if (result) showAction({ kind: "points", operation: operationType, amount: result.amount })
           },
           onError: showError,
@@ -120,11 +113,12 @@ export default function Customer() {
     const done = {
       onSuccess: () => {
         setGiveTarget(null)
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
         showMessage(`${giveTargetTitle(target)} given.`)
       },
       onError: showError,
     }
-    if (target.kind === "prize") return giveWheelPrize({ spinId: target.prize.id }, done)
+    if (target.kind === "prize") return giveWheelPrize({ spinId: target.prize.id, userId }, done)
     giveReward({ userId, rewardId: target.item.reward.id }, done)
   }
 
@@ -135,21 +129,37 @@ export default function Customer() {
   return (
     <View className="flex-1 bg-ground">
       <NavBar
-        title={name}
+        title="Customer"
         trailing={
-          <>
-            {promotion && <PromotionChip promotion={promotion} timeZone={store.data?.timezone ?? null} now={now} />}
-            <IconButton icon="ellipsis-horizontal" onPress={() => setSheet("menu")} accessibilityLabel="More" />
-          </>
+          promotion && <PromotionChip promotion={promotion} timeZone={store.data?.timezone ?? null} now={now} />
         }
       />
       <Screen
         scroll
         edges={["bottom"]}
         refreshControl={<RefreshControl refreshing={customer.isRefetching} onRefresh={refresh} />}
-        footer={<Button title="Add points" icon="add" onPress={openAddPoints} />}
       >
-        <CustomerPath path={path} points={customer.points} onGive={setGiveTarget} />
+        <CustomerHeader name={name} email={customer.membership.profile?.email} points={customer.points} />
+        <PointsEntry
+          multiplier={multiplier}
+          // The remove sheet has its own busy button
+          isPending={isUpdatingPoints && !isRemoveOpen}
+          onSubmit={(amount) => changePoints(amount, "add")}
+        />
+        <View className="mx-4 mt-5 flex-row justify-center gap-6 border-b-[1.5px] border-line pb-5">
+          <CircleAction
+            icon="time-outline"
+            label="History"
+            onPress={() => router.push({ pathname: "/admin/customer/[userId]/history", params: { userId } })}
+          />
+          <CircleAction
+            icon="remove"
+            label="Remove"
+            accessibilityLabel="Remove points"
+            onPress={() => setIsRemoveOpen(true)}
+          />
+        </View>
+        <CustomerRewards path={path} onGive={setGiveTarget} />
         <CustomerCards
           cards={path.cards}
           offers={path.offers}
@@ -163,26 +173,14 @@ export default function Customer() {
         />
       </Screen>
 
-      <ActionToast toast={toast} onHide={hideToast} />
+      <ActionToast toast={toast} onHide={hideToast} bottom={Math.max(insets.bottom, 16)} />
 
-      <AddPointsSheet
-        visible={sheet === "points"}
-        onClose={() => setSheet(null)}
-        mode={pointsMode}
-        multiplier={multiplier}
+      <RemovePointsSheet
+        visible={isRemoveOpen}
+        onClose={() => setIsRemoveOpen(false)}
         points={customer.points}
         isPending={isUpdatingPoints}
-        onSubmit={changePoints}
-      />
-      <CustomerMenuSheet
-        visible={sheet === "menu"}
-        onClose={() => setSheet(null)}
-        title={name}
-        onHistory={() => {
-          setSheet(null)
-          router.push({ pathname: "/admin/customer/[userId]/history", params: { userId } })
-        }}
-        onRemovePoints={openRemovePoints}
+        onSubmit={(amount) => changePoints(amount, "subtract")}
       />
       <GiveRewardSheet
         target={giveTarget}

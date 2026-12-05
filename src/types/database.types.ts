@@ -260,6 +260,7 @@ export type Database = {
           description: string
           id: string
           is_one_time: boolean
+          picture: string | null
           status: Database["public"]["Enums"]["reward_status"]
           store_id: string
           title: string
@@ -273,6 +274,7 @@ export type Database = {
           description: string
           id?: string
           is_one_time?: boolean
+          picture?: string | null
           status: Database["public"]["Enums"]["reward_status"]
           store_id: string
           title: string
@@ -285,6 +287,7 @@ export type Database = {
           description?: string
           id?: string
           is_one_time?: boolean
+          picture?: string | null
           status?: Database["public"]["Enums"]["reward_status"]
           store_id?: string
           title?: string
@@ -307,6 +310,7 @@ export type Database = {
           image_url: string
           name: string
           owner_id: string
+          picture: string | null
           timezone: string | null
         }
         ComputedFields: never
@@ -316,6 +320,7 @@ export type Database = {
           image_url?: string
           name: string
           owner_id: string
+          picture?: string | null
           timezone?: string | null
         }
         Update: {
@@ -324,6 +329,7 @@ export type Database = {
           image_url?: string
           name?: string
           owner_id?: string
+          picture?: string | null
           timezone?: string | null
         }
         Relationships: [

@@ -1,5 +1,6 @@
 import { ErrorView } from "@/components/ErrorView"
 import { LoadingView } from "@/components/LoadingView"
+import { PicturePicker } from "@/components/PicturePicker"
 import { MoreRewardOptions } from "@/components/program/MoreRewardOptions"
 import { RewardTypeFields } from "@/components/program/RewardTypeFields"
 import { Button } from "@/components/ui/Button"
@@ -11,6 +12,7 @@ import { useAddReward } from "@/hooks/useAddReward"
 import { useGetReward } from "@/hooks/useGetReward"
 import { useUpdateReward } from "@/hooks/useUpdateReward"
 import { RewardFormField, RewardFormValues, RewardType } from "@/types"
+import { defaultRewardDrawing, toDrawingName } from "@/utils/drawings"
 import { EMPTY_REWARD_FORM, rewardToFormValues, validateRewardForm, withDefaultDescription } from "@/utils/rewards"
 import { router, useLocalSearchParams } from "expo-router"
 import { useEffect, useState } from "react"
@@ -29,7 +31,7 @@ export default function UpsertReward() {
   const { type, rewardId } = useLocalSearchParams<{ type: RewardType; rewardId?: string }>()
   const isEditMode = !!rewardId
 
-  const { data: reward, isLoading, error } = useGetReward({ rewardId })
+  const { data: reward, isLoading, error, refetch } = useGetReward({ rewardId })
   const { addReward, isPending: isAdding } = useAddReward()
   const { updateReward, isPending: isUpdating } = useUpdateReward()
   const [values, setValues] = useState<RewardFormValues>(() => newRewardForm(type))
@@ -63,7 +65,7 @@ export default function UpsertReward() {
 
   if (!REWARD_TYPE_INFO[type]) return <ErrorView message="Unknown reward type." />
   if (isEditMode && isLoading) return <LoadingView />
-  if (error) return <ErrorView message={error.message} />
+  if (error) return <ErrorView message={error.message} onRetry={() => refetch()} />
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : undefined} className="flex-1 bg-ground">
@@ -88,10 +90,17 @@ export default function UpsertReward() {
           label="Reward name"
           value={values.title}
           onChangeText={(value) => setField("title", value)}
-          placeholder="Free coffee"
+          placeholder="Free gift"
           autoCapitalize="sentences"
         />
         <RewardTypeFields type={type} values={values} onChange={setField} />
+        <PicturePicker
+          label="Picture"
+          value={toDrawingName(values.picture) ?? defaultRewardDrawing(type)}
+          onChange={(picture) => setValues((previous) => ({ ...previous, picture }))}
+          firstGroup="rewards"
+          hint="Customers see this picture with the reward."
+        />
         <MoreRewardOptions
           values={values}
           onDescriptionChange={(value) => setField("description", value)}

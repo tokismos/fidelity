@@ -26,7 +26,7 @@ export const AmountPicker = ({ amounts, value, onChange, onOther, otherLabel = "
             accessibilityRole="button"
             accessibilityLabel={`${amount}`}
             accessibilityState={{ selected }}
-            className={`h-[54px] flex-1 items-center justify-center rounded-[17px] ${selected ? "bg-ink" : "bg-surface"}`}
+            className={`h-[54px] flex-1 items-center justify-center rounded-full ${selected ? "bg-ink" : "border-[1.5px] border-line bg-surface"}`}
           >
             <AppText weight="bold" tabular className={`text-[19px] ${selected ? "text-white" : "text-ink"}`}>
               {amount}
@@ -38,7 +38,7 @@ export const AmountPicker = ({ amounts, value, onChange, onOther, otherLabel = "
         onPress={onOther}
         accessibilityRole="button"
         accessibilityState={{ selected: isOther }}
-        className={`h-[54px] flex-1 items-center justify-center rounded-[17px] ${isOther ? "bg-ink" : "bg-surface"}`}
+        className={`h-[54px] flex-1 items-center justify-center rounded-full ${isOther ? "bg-ink" : "border-[1.5px] border-line bg-surface"}`}
       >
         <AppText weight="bold" numberOfLines={1} className={`text-[14px] ${isOther ? "text-white" : "text-ink-2"}`}>
           {otherLabel}

@@ -17,7 +17,7 @@ type Props = {
   bottom?: number
 }
 
-// Floating navy pill above the footer. Mount it to show it; it calls onHide after `durationMs`.
+// Floating brown pill above the footer. Mount it to show it; it calls onHide after `durationMs`.
 // Give it a new `key` to show the same message again.
 export const UndoToast = ({ message, actionLabel, onAction, durationMs = 8000, onHide, bottom }: Props) => {
   const insets = useSafeAreaInsets()

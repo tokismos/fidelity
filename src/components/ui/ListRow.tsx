@@ -7,6 +7,8 @@ import { Pressable, View } from "react-native"
 type Props = {
   title: string
   subtitle?: string
+  // leaf: the small line is green and bold, for something that is ready
+  subtitleTone?: "quiet" | "leaf"
   // Shown under the title and subtitle, e.g. PurchaseDots
   detail?: ReactNode
   // Left of the text: Tile, Avatar or a small color dot
@@ -23,6 +25,7 @@ type Props = {
 export const ListRow = ({
   title,
   subtitle,
+  subtitleTone = "quiet",
   detail,
   leading,
   trailing,
@@ -39,7 +42,11 @@ export const ListRow = ({
           {title}
         </AppText>
         {subtitle && (
-          <AppText numberOfLines={1} className="text-[13px] leading-[17px] text-ink-2">
+          <AppText
+            weight={subtitleTone === "leaf" ? "bold" : "medium"}
+            numberOfLines={2}
+            className={`text-[13px] leading-[17px] ${subtitleTone === "leaf" ? "text-leaf-ink" : "text-ink-2"}`}
+          >
             {subtitle}
           </AppText>
         )}

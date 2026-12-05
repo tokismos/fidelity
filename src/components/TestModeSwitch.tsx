@@ -10,7 +10,7 @@ type Props = {
 // Development only: unlimited wheel spins, accepted only by a local database
 export const TestModeSwitch = ({ value, onChange }: Props) => (
   <View className="min-h-[44px] flex-row items-center justify-center gap-3">
-    <AppText className="text-[13px] text-ink-3">Test mode, unlimited spins</AppText>
+    <AppText className="text-[13px] text-ink-2">Test mode, unlimited spins</AppText>
     <Switch
       value={value}
       onValueChange={onChange}

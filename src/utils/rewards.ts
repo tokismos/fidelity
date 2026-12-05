@@ -17,6 +17,15 @@ export const describeReward = (reward: Reward) => {
   }
 }
 
+// The cheapest reward paid with points: a customer with at least this many points can get something.
+// One time rewards are left out, the customer may already have received them. null when there is none.
+export const cheapestRewardCost = (rewards: Reward[]) => {
+  const costs = rewards.flatMap((reward) =>
+    !reward.is_one_time && "points_needed_value" in reward.config ? [reward.config.points_needed_value] : [],
+  )
+  return costs.length > 0 ? Math.min(...costs) : null
+}
+
 export const getRewardProgress = (
   reward: Reward,
   points: number,
@@ -64,6 +73,7 @@ export const EMPTY_REWARD_FORM: RewardFormValues = {
   item_name: "",
   free_item_name: "",
   is_one_time: false,
+  picture: null,
 }
 
 export const rewardToFormValues = (reward: Reward): RewardFormValues => {
@@ -72,6 +82,7 @@ export const rewardToFormValues = (reward: Reward): RewardFormValues => {
     title: reward.title,
     description: reward.description,
     is_one_time: reward.is_one_time,
+    picture: reward.picture,
   }
   const image = reward.config.image_path ?? null
 
@@ -159,6 +170,7 @@ export const previewReward = (type: RewardType, values: RewardFormValues): Rewar
     store_id: "",
     cost_points: true,
     is_one_time: values.is_one_time,
+    picture: values.picture,
   }
   const image = values.image ? { image_path: values.image } : {}
   const points = Math.max(0, Math.round(Number(values.points_needed_value) || 0))

@@ -1,14 +1,16 @@
 import { RaisedTabButton } from "@/components/RaisedTabButton"
 import { TabBarIcon } from "@/components/TabBarIcon"
-import { tabScreenOptions } from "@/constants/navigation"
+import { useTabScreenOptions } from "@/hooks/useTabScreenOptions"
 import { Tabs } from "expo-router"
 
 export default function UserTabsLayout() {
+  const tabScreenOptions = useTabScreenOptions()
+
   return (
     <Tabs screenOptions={tabScreenOptions}>
       <Tabs.Screen
         name="home"
-        options={{ title: "My cards", tabBarIcon: ({ color }) => <TabBarIcon name="card-outline" color={color} /> }}
+        options={{ title: "Cards", tabBarIcon: ({ focused }) => <TabBarIcon name="card-outline" focused={focused} /> }}
       />
       <Tabs.Screen
         name="code"
@@ -17,7 +19,6 @@ export default function UserTabsLayout() {
           tabBarButton: ({ onPress }) => (
             <RaisedTabButton
               icon="qr-code-outline"
-              label="My code"
               accessibilityLabel="My code"
               onPress={(event) => onPress?.(event)}
             />
@@ -26,7 +27,10 @@ export default function UserTabsLayout() {
       />
       <Tabs.Screen
         name="rewards"
-        options={{ title: "Rewards", tabBarIcon: ({ color }) => <TabBarIcon name="gift-outline" color={color} /> }}
+        options={{
+          title: "Rewards",
+          tabBarIcon: ({ focused }) => <TabBarIcon name="gift-outline" focused={focused} />,
+        }}
       />
     </Tabs>
   )

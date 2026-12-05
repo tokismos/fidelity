@@ -31,7 +31,7 @@ export default function Store() {
   const store = useGetStore()
 
   if (store.isLoading) return <LoadingView />
-  if (store.error) return <ErrorView message={store.error.message} />
+  if (store.error) return <ErrorView message={store.error.message} onRetry={() => store.refetch()} />
   if (!store.data) {
     return (
       <Screen>
@@ -49,7 +49,12 @@ export default function Store() {
       <LargeTitle title="Store" />
 
       <View className="mx-4 mt-[14px]">
-        <StoreProfileRow name={store.data.name} imageUrl={store.data.image_url} onPress={() => setOpenSheet("edit")} />
+        <StoreProfileRow
+          name={store.data.name}
+          picture={store.data.picture}
+          imageUrl={store.data.image_url}
+          onPress={() => setOpenSheet("edit")}
+        />
       </View>
 
       <ListCard className="mx-4 mt-4">

@@ -30,7 +30,7 @@ export const DevLoginButtons = ({ disabled, onLogin }: Props) => {
 
   return (
     <View className="mt-8 gap-[10px]">
-      <AppText weight="bold" className="text-center text-[13px] text-ink-3">
+      <AppText weight="bold" className="text-center text-[13px] text-ink-2">
         Test accounts
       </AppText>
       <Button

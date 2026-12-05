@@ -1,3 +1,4 @@
+import { FooterFade } from "@/components/ui/FooterFade"
 import { ReactElement, ReactNode } from "react"
 import { RefreshControlProps, ScrollView, View } from "react-native"
 import { Edge, useSafeAreaInsets } from "react-native-safe-area-context"
@@ -52,6 +53,7 @@ export const Screen = ({
       )}
       {footer && (
         <View className="gap-[10px] px-4 pt-3" style={{ paddingBottom: footerBottom }}>
+          <FooterFade />
           {footer}
         </View>
       )}

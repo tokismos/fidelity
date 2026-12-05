@@ -24,7 +24,7 @@ type Props = {
 
 type Kind = "points" | "reward"
 
-const showError = (error: Error) => Alert.alert("Something went wrong", error.message)
+const showError = (error: Error) => Alert.alert("Could not save the slice", error.message)
 
 const kindOf = (slice: WheelSlice | null): Kind => (slice && slice.points === null ? "reward" : "points")
 
